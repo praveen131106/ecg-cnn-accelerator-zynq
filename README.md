@@ -1,4 +1,4 @@
-# INT8 RTL CNN Accelerator for Inter-Patient ECG Arrhythmia Classification on Zynq-7020 (ZedBoard)
+# A Parameterized RTL CNN Accelerator for Inter-Patient ECG Arrhythmia Classification on Zynq-7020 (ZedBoard)
 
 A parameterized INT8 Verilog accelerator for a 1-D CNN that classifies ECG beats into the 5 AAMI classes
 under the strict inter-patient MIT-BIH split. It is bit-exact to an integer golden model, built in Vivado
@@ -20,7 +20,8 @@ at 66.67 MHz, and demonstrated on a ZedBoard.
 | Power | 0.338 W, **Vivado estimate** (vectorless) | `impl_power.rpt` |
 
 The integer model's 90.18% is **not a model improvement**. It comes from floor rounding on borderline
-beats, and it agrees with the float-activation INT8 model on 97.62% of beats. Per-class sensitivity and
+beats, and it agrees with the float-activation INT8 model on 97.62% of beats
+(`results/linux_logs/golden/g1_eval.txt`, line "golden vs quantize_int8 prediction agreement"). Per-class sensitivity and
 PPV (for example SVEB 59.44 / 45.96, VEB 92.98 / 69.39 for the integer model) are in
 [docs/RESULTS.md](docs/RESULTS.md).
 
