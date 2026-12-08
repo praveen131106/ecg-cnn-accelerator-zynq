@@ -1,0 +1,1 @@
+These G3 results (2,000 beats, 0 / 10,000 logit mismatches, 2026-12-05 21:59-23:43) were made with the PREVIOUS rtl/conv_layer_generic.v (the version before the weight-ROM fix), whose PAR-wide weight ROM was filled by an initial-block loop that Vivado 2023.2 ignores. They do not apply to the final RTL. The re-run on the final RTL is in results/g3_win/.

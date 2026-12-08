@@ -1,0 +1,14 @@
+layer dense2: 210 vectors, 48 inputs and 6 expected words each
+vectors 0..199 = subset rows 0..199; then: sat127, allneg, negrand, zeros, randfull, accmax_o0, accmin_o0, tie_ds2_31307, tie_ds2_38125, tie_ds2_49465
+  sat127       outputs==127:     0  outputs==0:     0  acc+bias range [-207079, -3739]
+  allneg       outputs==127:     0  outputs==0:     0  acc+bias range [3401, 208061]
+  negrand      outputs==127:     0  outputs==0:     0  acc+bias range [7500, 117271]
+  zeros        outputs==127:     0  outputs==0:     1  acc+bias range [-323, 631]
+  randfull     outputs==127:     0  outputs==0:     1  acc+bias range [-30403, 14827]
+  accmax_o0    outputs==127:     0  outputs==0:     1  acc+bias range [-161404, 257248]
+  accmin_o0    outputs==127:     0  outputs==0:     0  acc+bias range [-255812, 161426]
+  tie_ds2_31307 outputs==127:     0  outputs==0:     0  acc+bias range [-5790, 920]
+  tie_ds2_38125 outputs==127:     0  outputs==0:     1  acc+bias range [-13101, 3827]
+  tie_ds2_49465 outputs==127:     0  outputs==0:     1  acc+bias range [-7566, 3578]
+  real beats acc+bias range [-27450, 12190], outputs==127 total: 0
+tie beats (DS2 index: logits -> class): 31307: [-14, -5790, 920, 920, -3415] -> 2; 38125: [3827, 3827, -4681, -3873, -13101] -> 0; 49465: [3578, -4858, -6985, 3578, -7566] -> 0

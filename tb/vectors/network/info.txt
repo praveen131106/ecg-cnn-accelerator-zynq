@@ -1,0 +1,1 @@
+network: 2000 beats = subset rows 0..1999; in = 180 beat bytes + 4 RR bytes; exp = 5 logits + class

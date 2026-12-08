@@ -1,0 +1,13 @@
+Layer weight shapes and flatten order, for writing RTL address generators.
+Flatten order: numpy default (C-order) - LAST axis varies fastest.
+  Conv1D shape (K, C_in, C_out): C_out fastest, then C_in, then K slowest.
+  Dense   shape (in, out):        out fastest, then in slowest.
+
+conv1d: shape=(5, 1, 16)  count=80  shift=5  file=weights/mem/conv1d_weights.mem  roundtrip=OK
+conv1d_1: shape=(5, 16, 32)  count=2560  shift=8  file=weights/mem/conv1d_1_weights.mem  roundtrip=OK
+conv1d_2: shape=(3, 32, 32)  count=3072  shift=7  file=weights/mem/conv1d_2_weights.mem  roundtrip=OK
+dense: shape=(640, 32)  count=20480  shift=8  file=weights/mem/dense_weights.mem  roundtrip=OK
+dense_1: shape=(4, 16)  count=64  shift=6  file=weights/mem/dense_1_weights.mem  roundtrip=OK
+dense_2: shape=(48, 5)  count=240  shift=6  file=weights/mem/dense_2_weights.mem  roundtrip=OK
+
+total weights: 26496  (25.88 KB - comfortably fits in ZedBoard BRAM)

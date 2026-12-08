@@ -1,0 +1,10 @@
+command: iverilog -g2012 -I rtl -I results/demo -s tb_dense2_argmax -o build/tb_dense2_argmax.vvp rtl/conv_layer_generic.v rtl/dense_layer.v rtl/argmax5.v tb/tb_dense2_argmax.v
+command: vvp -n build/tb_dense2_argmax.vvp
+
+  tie vector 207: logits [-14 -5790 920 920 -3415] -> class 2 (golden 2)
+  tie vector 208: logits [3827 3827 -4681 -3873 -13101] -> class 0 (golden 0)
+  tie vector 209: logits [3578 -4858 -6985 3578 -7566] -> class 0 (golden 0)
+dense2_argmax PAR=4: 210 vectors, 1050 logits checked, logit mismatches 0, class mismatches 0, write errors 0, directed argmax 12/12 ok, cycles/vector 111 -> PASS
+tb/tb_dense2_argmax.v:98: $finish called at 237342000 (1ps)
+
+[wall time 0.7 s, run on Windows 2026-12-08 23:06:59]

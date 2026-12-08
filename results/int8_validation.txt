@@ -1,0 +1,31 @@
+Per-layer INT8 quantization (power-of-two scales, BatchNorm folded in)
+
+  conv1d: shift=5  float range=[-2.8174, 2.5826]  int8 range=[-90, 83]
+  conv1d_1: shift=8  float range=[-0.3416, 0.3955]  int8 range=[-87, 101]
+  conv1d_2: shift=7  float range=[-0.6915, 0.6349]  int8 range=[-89, 81]
+  dense: shift=8  float range=[-0.4358, 0.3589]  int8 range=[-112, 92]
+  dense_1: shift=6  float range=[-1.2459, 1.0980]  int8 range=[-80, 70]
+  dense_2: shift=6  float range=[-1.2745, 0.7476]  int8 range=[-82, 48]
+
+input signal shift = 4
+rr feature shifts  = [4, 4, 4, 5]
+
+FP32 vs INT8 prediction agreement: 98.94%
+
+=== FP32 recomputed (should match results/fp32_reference.txt) ===
+Overall accuracy: 89.08%
+ Class   Support    Sens %     PPV %
+     N     44246     90.92     98.10
+     S      1837     50.84     45.81
+     V      3220     93.26     66.94
+     F       388     27.06      4.94
+     Q         7      0.00      0.00
+
+=== INT8 (quantized weights + activations) ===
+Overall accuracy: 89.09%
+ Class   Support    Sens %     PPV %
+     N     44246     90.86     98.14
+     S      1837     52.48     46.91
+     V      3220     93.32     66.63
+     F       388     27.58      5.00
+     Q         7      0.00      0.00

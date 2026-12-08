@@ -1,0 +1,10 @@
+layer conv2: 207 vectors, 1408 inputs and 1344 expected words each
+vectors 0..199 = subset rows 0..199; then: sat127, allneg, negrand, zeros, randfull, accmax_o0, accmin_o0
+  sat127       outputs==127:    42  outputs==0:  1092  acc+bias range [-87500, 66655]
+  allneg       outputs==127:   882  outputs==0:   294  acc+bias range [-70790, 90235]
+  negrand      outputs==127:   511  outputs==0:   192  acc+bias range [-49483, 71216]
+  zeros        outputs==127:     0  outputs==0:   378  acc+bias range [-1798, 1195]
+  randfull     outputs==127:    33  outputs==0:   372  acc+bias range [-49413, 64345]
+  accmax_o0    outputs==127:    59  outputs==0:   394  acc+bias range [-69582, 186416]
+  accmin_o0    outputs==127:    43  outputs==0:   402  acc+bias range [-183589, 61600]
+  real beats acc+bias range [-24848, 19493], outputs==127 total: 0

@@ -1,0 +1,18 @@
+demo ROM: first 200 rows of results/subset_indices.txt (fixed, seed 42)
+demo_beats.mem: 36800 bytes (200 x 184), 34632 non-zero
+cross-check vs tb/vectors/network (in.mem, exp.mem rows 0..199): IDENTICAL
+
+Values to expect on the VIO / LEDs after the run (from the integer golden model):
+  beats_done      = 200
+  match_golden    = 200      (hardware class == golden class, the core claim)
+  correct_label   = 125      (golden class == cardiologist label: 62.5% on this
+                          class-balanced subset - NOT the DS2 accuracy, which is 90.18%)
+  hist_pred  (N,S,V,F,Q) = 95, 30, 58, 17, 0
+  hist_label (N,S,V,F,Q) = 49, 48, 48, 48, 7
+
+confusion matrix on these beats (rows = true N,S,V,F,Q; cols = golden prediction):
+    43    2    3    1    0
+    13   26    9    0    0
+     1    2   43    2    0
+    34    0    1   13    0
+     4    0    2    1    0

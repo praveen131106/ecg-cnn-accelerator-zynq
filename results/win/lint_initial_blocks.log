@@ -1,0 +1,5 @@
+command: C:\Users\acer\Downloads\ecg_fpga\.venv-win\Scripts\python.exe scripts/lint_initial_blocks.py rtl/conv_layer_generic.v rtl/dense_layer.v rtl/argmax5.v rtl/network_top.v rtl/top_board.v
+
+lint_initial_blocks: 5 files, 0 findings -> PASS
+
+[wall time 0.1 s, run on Windows 2026-12-08 22:58:39]

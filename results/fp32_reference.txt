@@ -1,0 +1,44 @@
+Floating-point reference. INT8 and RTL are compared to this.
+rr_min=0.25 rr_max=2.0
+rr_mean = [0.7633082866668701, 0.7633382081985474, 0.7642648816108704, 0.7666288018226624]
+rr_std  = [0.20294100046157837, 0.20301084220409393, 0.16761767864227295, 0.14640653133392334]
+
+=== VALIDATION (held-out DS1 patients) ===
+
+Confusion matrix (rows = true, cols = predicted)
+             N       S       V       F       Q
+   N      5179       2       8     345       0
+   S        57     117      22       2       0
+   V        46      16     416      42       0
+   F         5       0       5       9       0
+   Q         0       0       0       0       0
+
+Overall accuracy: 91.23%
+Macro F1 (N,S,V): 0.8389
+
+ Class   Support    Sens %     PPV %
+     N      5534     93.59     97.96
+     S       198     59.09     86.67
+     V       520     80.00     92.24
+     F        19     47.37      2.26
+     Q         0       nan       nan
+
+=== TEST: DS2 INTER-PATIENT (headline result) ===
+
+Confusion matrix (rows = true, cols = predicted)
+             N       S       V       F       Q
+   N     40229    1065    1039    1878      35
+   S       464     934     431       7       1
+   V        42      38    3003     135       2
+   F       270       2      11     105       0
+   Q         4       0       2       1       0
+
+Overall accuracy: 89.08%
+Macro F1 (N,S,V): 0.7350
+
+ Class   Support    Sens %     PPV %
+     N     44246     90.92     98.10
+     S      1837     50.84     45.81
+     V      3220     93.26     66.94
+     F       388     27.06      4.94
+     Q         7      0.00      0.00

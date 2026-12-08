@@ -1,0 +1,11 @@
+﻿G3 subset (rows 0-1999, seed-42 class-balanced subset of DS2), RTL predictions
+NOTE: class-balanced subset accuracy, NOT model accuracy (model accuracy: golden 90.18% on DS2)
+rows 2000, class != argmax(logits): 0
+correct vs label: 1388/2000 = 69.40%
+confusion (rows = true, cols = predicted)  N     S     V     F     Q   | total  Se%
+  true N                                490    13    16    16     0 |   535   91.6
+  true S                                116   320    99     0     0 |   535   59.8
+  true V                                  7    11   493    24     0 |   535   92.1
+  true F                                292     2     9    85     0 |   388   21.9
+  true Q                                  4     0     2     1     0 |     7    0.0
+predicted totals                           909   346   619   126     0

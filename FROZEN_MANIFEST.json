@@ -1,0 +1,18 @@
+{
+  "data/processed/ds1.npz": "148d8eaa9cebbb0a53cee6274b815d3c22193852f619f7af96085178c9d15123",
+  "data/processed/ds2.npz": "ab4d9ca3e5f170f48067e1576a4793a81050ec747127cb5d0c2f284fba33ece2",
+  "data/processed/rr_norm.npz": "83d98ac0cde350fe1871852721af635c6fe1b072dfef95a22145e42e033f2e37",
+  "models/baseline_fp32.keras": "4a0dfbfc6071271e03aa8e6d7a4cf8b7262414a70dc66a5d68c341fa5d54b3bc",
+  "results/fp32_reference.txt": "4fe22325f1031ccb07ef53c5828919c375b773ec75fcf57b67ebcde4592fdb8a",
+  "results/int8_validation.txt": "1a93f903daa16bfbafd2e7ba364b270a6c48bece4dc5262cfc9bb33817d64113",
+  "weights/int8_quantized.npz": "f73f30b0f6bf88b94b9d4c197bb38d23b9341ef87ebff95968d8401993f7d947",
+  "weights/layer1_shifts.txt": "ea0b369c5d4d7cf8f1df3769699f1cab30e563522cbaa95ac45aa364a6c7e15d",
+  "weights/layer_shapes.txt": "1f62abac5ffd81e2d5f75f50373b1e06324a9bd21cdc751a1dad4d474372e9b4",
+  "weights/mem/conv1d_1_weights.mem": "c7676c9e801bf266668aa8a883c31cbfeefe09f03f0fff403fc2afeb2bd4f95c",
+  "weights/mem/conv1d_2_weights.mem": "b2e1c2c836a60bea2652a36521bbb5f48bafea604d575c514634604890ec25c5",
+  "weights/mem/conv1d_bias.mem": "62f1bd4aba73acdb1a18e17e34aa371911e88668131de44adadd6cedd3b96b24",
+  "weights/mem/conv1d_weights.mem": "7b6846696e90a4220c24717b83158cd4e3ce1d7b68750002755afcaec3b7c342",
+  "weights/mem/dense_1_weights.mem": "edd184c1cd10c1ba5d5202f55877889d4b847b15f5d80b9c7e015fdca88404ba",
+  "weights/mem/dense_2_weights.mem": "c2272cc643811d7e669f2c52dc109dbf481ccb0b043ea7a02c84fb682afa247b",
+  "weights/mem/dense_weights.mem": "d754a9383e9fb4891a6757ba622f6c83efc7cd4829795513df0fe4113e438e95"
+}

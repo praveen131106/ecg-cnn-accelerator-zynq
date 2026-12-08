@@ -1,0 +1,7 @@
+command: iverilog -g2012 -I rtl -I results/demo -s tb_network -Ptb_network.PAR=4 -Ptb_network.ROW0=0 -Ptb_network.NB=20 -Ptb_network.OUTFILE="results/win/g3lite_rtl_out.txt" -o build/g3lite_network_20.vvp rtl/conv_layer_generic.v rtl/dense_layer.v rtl/argmax5.v rtl/network_top.v tb/tb_network.v
+command: vvp -n build/g3lite_network_20.vvp
+
+network PAR=4 rows 0-19: 20 beats, 100 logits checked, logit mismatches 0, class mismatches 0, beats not identical 0, cycles/beat min 101828 max 101828 -> PASS
+tb/tb_network.v:67: $finish called at 20403030000 (1ps)
+
+[wall time 100.8 s, run on Windows 2026-12-08 23:08:48]

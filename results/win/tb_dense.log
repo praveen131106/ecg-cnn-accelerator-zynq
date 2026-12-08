@@ -1,0 +1,7 @@
+command: iverilog -g2012 -I rtl -I results/demo -s tb_dense -o build/tb_dense.vvp rtl/conv_layer_generic.v tb/tb_layer_common.v rtl/dense_layer.v tb/tb_dense.v
+command: vvp -n build/tb_dense.vvp
+
+dense PAR=4: 207 vectors, 6624 values checked, mismatches 0, write errors 0, cycles/vector 5177 -> PASS
+tb/tb_layer_common.v:102: $finish called at 10720560000 (1ps)
+
+[wall time 25.1 s, run on Windows 2026-12-08 23:06:26]

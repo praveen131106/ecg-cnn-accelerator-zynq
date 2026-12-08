@@ -1,0 +1,3 @@
+post-synthesis cell counts (the .rpt files are authoritative):
+  CLOCK_PERIOD=10.0 ns  PAR=4
+  DSP48 cells: 2   RAMB cells: 44   LUT cells: 7243   FF/latch cells: 4575

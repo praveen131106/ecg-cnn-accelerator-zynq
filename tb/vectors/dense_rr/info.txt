@@ -1,0 +1,10 @@
+layer dense_rr: 207 vectors, 4 inputs and 16 expected words each
+vectors 0..199 = subset rows 0..199; then: sat127, allneg, negrand, zeros, randfull, accmax_o0, accmin_o0
+  sat127       outputs==127:     0  outputs==0:     8  acc+bias range [-22845, 14018]
+  allneg       outputs==127:     1  outputs==0:     8  acc+bias range [-13777, 20760]
+  negrand      outputs==127:     0  outputs==0:     6  acc+bias range [-9564, 8662]
+  zeros        outputs==127:     0  outputs==0:     9  acc+bias range [-1128, 1532]
+  randfull     outputs==127:     0  outputs==0:     8  acc+bias range [-19989, 15528]
+  accmax_o0    outputs==127:     5  outputs==0:     8  acc+bias range [-24887, 31054]
+  accmin_o0    outputs==127:     5  outputs==0:     8  acc+bias range [-31676, 27898]
+  real beats acc+bias range [-11806, 11758], outputs==127 total: 0

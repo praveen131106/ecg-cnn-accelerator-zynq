@@ -1,0 +1,7 @@
+command: iverilog -g2012 -I rtl -I results/demo -s tb_conv3 -o build/tb_conv3.vvp rtl/conv_layer_generic.v tb/tb_layer_common.v tb/tb_conv3.v
+command: vvp -n build/tb_conv3.vvp
+
+conv3 PAR=4: 207 vectors, 132480 values checked, mismatches 0, write errors 0, cycles/vector 32321 -> PASS
+tb/tb_layer_common.v:102: $finish called at 66908640000 (1ps)
+
+[wall time 153.6 s, run on Windows 2026-12-08 23:06:01]

@@ -1,0 +1,97 @@
+﻿RTL identity check: vivado_pack/ vs main repo (run on the Windows PC, 2026-12-06 10:21, git HEAD d850846)
+
+Command: git diff --no-index --stat rtl vivado_pack/rtl   (plus Get-FileHash -Algorithm SHA256 per file)
+ rtl/blink.v => /dev/null         |  22 ------
+ rtl/conv_layer1.v => /dev/null   | 145 ---------------------------------------
+ rtl/mac_array_2x2.v => /dev/null |  42 ------------
+ rtl/mac_pe.v => /dev/null        |  33 ---------
+ rtl/net_params.vh => /dev/null   |  25 -------
+ 5 files changed, 267 deletions(-)
+-> only deletions = files in rtl/ that are not in the pack; no file present in both differs.
+
+SHA-256 vivado_pack/rtl/<f> vs rtl/<f>:
+argmax5.v              pack E5E02B1DF5720469C16C7BAD95C8330516D79CF6195FCCB2012BDCF34FF342AE  rtl E5E02B1DF5720469C16C7BAD95C8330516D79CF6195FCCB2012BDCF34FF342AE  IDENTICAL
+conv_layer_generic.v   pack D9E060312AA2556659A0A91B8A667C4391593E534379A67FA3898227E70D9F8B  rtl D9E060312AA2556659A0A91B8A667C4391593E534379A67FA3898227E70D9F8B  IDENTICAL
+dense_layer.v          pack 13444702A80CA85257C915D76D813B2F159D7EE8CF590E9D519876D6A8A16E34  rtl 13444702A80CA85257C915D76D813B2F159D7EE8CF590E9D519876D6A8A16E34  IDENTICAL
+network_top.v          pack 7AA2DDF9D512D588754ECFCA6EECA49D6565AF8D5E7247FE7DC77692E66CB3A5  rtl 7AA2DDF9D512D588754ECFCA6EECA49D6565AF8D5E7247FE7DC77692E66CB3A5  IDENTICAL
+top_board.v            pack 71862CEEE4545FBCFEE7F67CD1FF4B6C63A2C3AA594C586FEFC8F7708FE619CA  rtl 71862CEEE4545FBCFEE7F67CD1FF4B6C63A2C3AA594C586FEFC8F7708FE619CA  IDENTICAL
+
+rtl/ files not in the pack (not instantiated by top_board's hierarchy; grep for mac_pe|mac_array_2x2|conv_layer1|blink in vivado_pack/rtl/*.v finds nothing):
+  blink.v, conv_layer1.v, mac_array_2x2.v, mac_pe.v (earlier prototypes / bring-up), net_params.vh (see below)
+
+Headers: the pack uses rtl_templates/net_params.vh and demo_params.vh. Command: git diff --no-index rtl/net_params.vh vivado_pack/rtl_templates/net_params.vh
+diff --git a/rtl/net_params.vh b/vivado_pack/rtl_templates/net_params.vh
+index 0128fb6..4a23a88 100644
+--- a/rtl/net_params.vh
++++ b/vivado_pack/rtl_templates/net_params.vh
+@@ -11,15 +11,15 @@
+ `define D2_SPLIT  32
+ `define D2_LO     2
+ `define D2_HI     0
+-`define W_CONV1   "weights/mem/conv1d_weights.mem"
+-`define W_CONV2   "weights/mem/conv1d_1_weights.mem"
+-`define W_CONV3   "weights/mem/conv1d_2_weights.mem"
+-`define W_DENSE   "weights/mem/dense_weights.mem"
+-`define W_DENSE1  "weights/mem/dense_1_weights.mem"
+-`define W_DENSE2  "weights/mem/dense_2_weights.mem"
+-`define B_CONV1   "results/golden/mem/conv1d_bias32.mem"
+-`define B_CONV2   "results/golden/mem/conv1d_1_bias32.mem"
+-`define B_CONV3   "results/golden/mem/conv1d_2_bias32.mem"
+-`define B_DENSE   "results/golden/mem/dense_bias32.mem"
+-`define B_DENSE1  "results/golden/mem/dense_1_bias32.mem"
+-`define B_DENSE2  "results/golden/mem/dense_2_bias32.mem"
++`define W_CONV1   "mem/conv1d_weights.mem"
++`define W_CONV2   "mem/conv1d_1_weights.mem"
++`define W_CONV3   "mem/conv1d_2_weights.mem"
++`define W_DENSE   "mem/dense_weights.mem"
++`define W_DENSE1  "mem/dense_1_weights.mem"
++`define W_DENSE2  "mem/dense_2_weights.mem"
++`define B_CONV1   "mem/conv1d_bias32.mem"
++`define B_CONV2   "mem/conv1d_1_bias32.mem"
++`define B_CONV3   "mem/conv1d_2_bias32.mem"
++`define B_DENSE   "mem/dense_bias32.mem"
++`define B_DENSE1  "mem/dense_1_bias32.mem"
++`define B_DENSE2  "mem/dense_2_bias32.mem"
+diff --git a/results/demo/demo_params.vh b/vivado_pack/rtl_templates/demo_params.vh
+index 7d8f152..0fcec5f 100644
+--- a/results/demo/demo_params.vh
++++ b/vivado_pack/rtl_templates/demo_params.vh
+@@ -11,5 +11,5 @@
+ `define DEMO_HIST_LABEL_2  48
+ `define DEMO_HIST_LABEL_3  48
+ `define DEMO_HIST_LABEL_4  7
+-`define DEMO_BEATS_FILE    "results/demo/demo_beats.mem"
+-`define DEMO_META_FILE     "results/demo/demo_meta.mem"
++`define DEMO_BEATS_FILE    "mem/demo_beats.mem"
++`define DEMO_META_FILE     "mem/demo_meta.mem"
+-> only the .mem file paths differ (repo paths -> mem/...); all parameters identical.
+
+Memory files vivado_pack/mem/ vs sources (SHA-256):
+conv1d_1_bias32.mem    EE24C4B2948ECE5CED81CF6294C676655FFB953022701188EB789E51EB71E799 IDENTICAL to results\golden\mem\conv1d_1_bias32.mem
+conv1d_1_weights.mem   C7676C9E801BF266668AA8A883C31CBFEEFE09F03F0FFF403FC2AFEB2BD4F95C IDENTICAL to weights\mem\conv1d_1_weights.mem
+conv1d_2_bias32.mem    1EC880AD5657B954D61EAE5E0B733CFE9D0B3136B0FB95D5CCE9F1C79C34F4E8 IDENTICAL to results\golden\mem\conv1d_2_bias32.mem
+conv1d_2_weights.mem   B2E1C2C836A60BEA2652A36521BBB5F48BAFEA604D575C514634604890EC25C5 IDENTICAL to weights\mem\conv1d_2_weights.mem
+conv1d_bias32.mem      CBB72C25C846539D8748789C92632FB42A6A00E5BA2470B9A8EC50610C803719 IDENTICAL to results\golden\mem\conv1d_bias32.mem
+conv1d_weights.mem     7B6846696E90A4220C24717B83158CD4E3CE1D7B68750002755AFCAEC3B7C342 IDENTICAL to weights\mem\conv1d_weights.mem
+demo_beats.mem         A144746F94A9F6F9B7BBD33914A8EA3DF1B131DCDBFF0BD7FDBADF4EE004136E IDENTICAL to results\demo\demo_beats.mem
+demo_meta.mem          2094239FFDDA7DE02D36CAF2CE1D89CC6617626C5537548BDD3452ABAB44A087 IDENTICAL to results\demo\demo_meta.mem
+dense_1_bias32.mem     E40A9132215FA84BF8051B078A8208FC77B72C3B0B041E094F08537B9B3DBC45 IDENTICAL to results\golden\mem\dense_1_bias32.mem
+dense_1_weights.mem    EDD184C1CD10C1BA5D5202F55877889D4B847B15F5D80B9C7E015FDCA88404BA IDENTICAL to weights\mem\dense_1_weights.mem
+dense_2_bias32.mem     86C49148F79FD109E7DCBB540219DA23D92990E58EA8F5159592A37E358E6996 IDENTICAL to results\golden\mem\dense_2_bias32.mem
+dense_2_weights.mem    C2272CC643811D7E669F2C52DC109DBF481CCB0B043EA7A02C84FB682AFA247B IDENTICAL to weights\mem\dense_2_weights.mem
+dense_bias32.mem       60AD93BF5237CA7411854D4F495A9135F90BFC790D24BCE602A7A1FFE1E2429F IDENTICAL to results\golden\mem\dense_bias32.mem
+dense_weights.mem      D754A9383E9FB4891A6757BA622F6C83EFC7CD4829795513DF0FE4113E438E95 IDENTICAL to weights\mem\dense_weights.mem
+
+Git: vivado_pack/rtl last changed in:
+e01951e Repack vivado_pack with fixed RTL; all sims + pack self-check PASS on new RTL; lint; BUILD_LOG
+rtl/conv_layer_generic.v last changed in:
+f08367f Fix: Vivado ignored initial-loop weight ROM (Synth 8-311, wrom undriven). Per-lane \ ROMs + registered reads; preflight/log checks in step1 + run_all; lint_initial_blocks.py; Vivado PC log stored; previous-RTL G3 archived
+Commits after e01951e changed only scripts/docs/evidence in vivado_pack (no rtl/, mem/, rtl_templates/).
+
+Signature in the Vivado logs (results/vivado_pc/run3_15ns_MET/logs/vivado_step1_synth.log):
+  lines containing 'kc_a' (signal that exists only in the fixed RTL): 6
+  'kc_a' in previous RTL c6aaf29: 0; in run-1 (old RTL) log: 0
+  lines containing 'wrom' (old RTL name): 0
+  module lines in the log (top_board.v:23, network_top.v:16, conv_layer_generic.v:28, dense_layer.v:7, argmax5.v:6) equal the module-declaration lines of the files in rtl/.
+
+Limit: the files on the Vivado PC (E:/vivado_pack) were not hashed there. The proof is: committed pack == tested rtl/ byte-for-byte, and the Vivado log shows the fixed-RTL signature.

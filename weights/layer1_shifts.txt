@@ -1,0 +1,6 @@
+input_shift=4
+weight_shift=5
+accumulator_shift=9
+max_post_relu_sampled=5536
+right_shift_amount=6
+output_shift=3

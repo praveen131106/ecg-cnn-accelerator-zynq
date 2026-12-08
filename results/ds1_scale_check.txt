@@ -1,0 +1,11 @@
+Read-only check, 2026-12-05 1:49 PM, Windows, .venv-win (Python 3.12 + numpy).
+Question: would DS1-only input/RR scales give the same shifts as quantize_int8.py (which used DS2)?
+Method: same find_shift() rule as quantize_int8.py, same RR clip [0.25, 2.0] and rr_norm.npz mean/std.
+No frozen file was changed.
+
+ds1 x_shift 4 r_shifts [4, 4, 4, 5]
+ds2 x_shift 4 r_shifts [4, 4, 4, 5]
+frozen npz used: x_shift 4 r_shift [4, 4, 4, 5]
+
+Answer: YES. DS1-only calibration gives identical shifts, so the test-set choice had no effect
+on the quantized model or on any result.

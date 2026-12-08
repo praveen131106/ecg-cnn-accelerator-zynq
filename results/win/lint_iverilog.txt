@@ -1,0 +1,10 @@
+﻿iverilog -g2012 -Wall lint, Windows, 2026-12-06 01:05 (Icarus Verilog 12), RTL after fix f08367f
+
+1) Simulation view: iverilog -g2012 -Wall -t null -I rtl -I results/demo -s top_board <5 files>  rc=0
+   output: []
+2) Board view -DBOARD_BUILD + tools/lint_stubs.v, CLK_DIV_X8=80  rc=0  output: []
+2) Board view -DBOARD_BUILD + tools/lint_stubs.v, CLK_DIV_X8=120  rc=0  output: []
+2) Board view -DBOARD_BUILD + tools/lint_stubs.v, CLK_DIV_X8=160  rc=0  output: []
+3) Pack view: vivado_pack/rtl/*.v with -I vivado_pack/rtl_templates  rc=0  output: []
+
+Limits: Icarus does not report width truncation or latch inference; step1 counts LD* latch cells after synthesis.

@@ -1,0 +1,5 @@
+command: iverilog -g2012 -I rtl -s tb_network -Ptb_network.PAR=4 -Ptb_network.ROW0=800 -Ptb_network.NB=100 -Ptb_network.OUTFILE="results/g3_win/rtl_out_0800.txt" -o build/win/g3_chunk_0800.vvp rtl/conv_layer_generic.v rtl/dense_layer.v rtl/argmax5.v rtl/network_top.v tb/tb_network.v
+command: vvp -n build/win/g3_chunk_0800.vvp
+network PAR=4 rows 800-899: 100 beats, 500 logits checked, logit mismatches 0, class mismatches 0, beats not identical 0, cycles/beat min 101828 max 101828 -> PASS
+tb/tb_network.v:67: $finish called at 102015030000 (1ps)
+[wall time 495.2 s, 2026-12-06 02:38:25]

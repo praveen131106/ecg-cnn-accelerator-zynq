@@ -1,0 +1,150 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
+| Date         : Sun Dec  6 03:23:59 2026
+| Host         : DESKTOP-5BHR8CL running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file E:/vivado_pack/reports/impl_utilization_hier.rpt
+| Design       : top_board
+| Device       : xc7z020clg484-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------------------------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|                                      Instance                                      |                        Module                        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++------------------------------------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| top_board                                                                          |                                                (top) |       6575 |       6545 |      30 |    0 | 5316 |     36 |      8 |          2 |
+|   (top_board)                                                                      |                                                (top) |        141 |        141 |       0 |    0 |  383 |     16 |      0 |          0 |
+|   dbg_hub                                                                          |                                              dbg_hub |        449 |        425 |      24 |    0 |  741 |      0 |      0 |          0 |
+|     (dbg_hub)                                                                      |                                              dbg_hub |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|     inst                                                                           |                           dbg_hub_xsdbm_v3_0_0_xsdbm |        449 |        425 |      24 |    0 |  741 |      0 |      0 |          0 |
+|       BSCANID.u_xsdbm_id                                                           |                        dbg_hub_xsdbm_v3_0_0_xsdbm_id |        449 |        425 |      24 |    0 |  741 |      0 |      0 |          0 |
+|         (BSCANID.u_xsdbm_id)                                                       |                        dbg_hub_xsdbm_v3_0_0_xsdbm_id |         35 |         35 |       0 |    0 |   34 |      0 |      0 |          0 |
+|         CORE_XSDB.UUT_MASTER                                                       |                       dbg_hub_xsdbm_v3_0_0_icon2xsdb |        273 |        249 |      24 |    0 |  554 |      0 |      0 |          0 |
+|           U_ICON_INTERFACE                                                         |                              dbg_hub_xsdbm_v3_0_0_if |        163 |        139 |      24 |    0 |  450 |      0 |      0 |          0 |
+|             (U_ICON_INTERFACE)                                                     |                              dbg_hub_xsdbm_v3_0_0_if |          6 |          6 |       0 |    0 |   15 |      0 |      0 |          0 |
+|             U_CMD1                                                                 |                         dbg_hub_xsdbm_v3_0_0_ctl_reg |          2 |          2 |       0 |    0 |   10 |      0 |      0 |          0 |
+|             U_CMD2                                                                 |                        dbg_hub_xsdbm_v3_0_0_stat_reg |          5 |          5 |       0 |    0 |   22 |      0 |      0 |          0 |
+|             U_CMD3                                                                 |        dbg_hub_xsdbm_v3_0_0_stat_reg__parameterized0 |          4 |          4 |       0 |    0 |   18 |      0 |      0 |          0 |
+|             U_CMD4                                                                 |         dbg_hub_xsdbm_v3_0_0_ctl_reg__parameterized0 |          9 |          9 |       0 |    0 |   62 |      0 |      0 |          0 |
+|             U_CMD5                                                                 |         dbg_hub_xsdbm_v3_0_0_ctl_reg__parameterized1 |          9 |          9 |       0 |    0 |   42 |      0 |      0 |          0 |
+|             U_CMD6_RD                                                              |                           dbg_hub_xsdbm_v3_0_0_rdreg |         67 |         55 |      12 |    0 |  134 |      0 |      0 |          0 |
+|               (U_CMD6_RD)                                                          |                           dbg_hub_xsdbm_v3_0_0_rdreg |          2 |          2 |       0 |    0 |   20 |      0 |      0 |          0 |
+|               U_RD_FIFO                                                            |                          dbg_hub_xsdbm_v3_0_0_rdfifo |         65 |         53 |      12 |    0 |  114 |      0 |      0 |          0 |
+|                 (U_RD_FIFO)                                                        |                          dbg_hub_xsdbm_v3_0_0_rdfifo |         18 |         18 |       0 |    0 |    0 |      0 |      0 |          0 |
+|                 SUBCORE_FIFO.xsdbm_v3_0_0_rdfifo_inst                              |       dbg_hub_fifo_generator_v13_1_5__parameterized0 |         47 |         35 |      12 |    0 |  114 |      0 |      0 |          0 |
+|                   (SUBCORE_FIFO.xsdbm_v3_0_0_rdfifo_inst)                          |       dbg_hub_fifo_generator_v13_1_5__parameterized0 |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|                   inst_fifo_gen                                                    | dbg_hub_fifo_generator_v13_1_5_synth__parameterized0 |         47 |         35 |      12 |    0 |  114 |      0 |      0 |          0 |
+|                     gconvfifo.rf                                                   |           dbg_hub_fifo_generator_top__parameterized0 |         47 |         35 |      12 |    0 |  114 |      0 |      0 |          0 |
+|                       grf.rf                                                       |       dbg_hub_fifo_generator_ramfifo__parameterized0 |         47 |         35 |      12 |    0 |  114 |      0 |      0 |          0 |
+|                         gntv_or_sync_fifo.gcx.clkx                                 |                                dbg_hub_clk_x_pntrs_7 |         12 |         12 |       0 |    0 |   32 |      0 |      0 |          0 |
+|                           (gntv_or_sync_fifo.gcx.clkx)                             |                                dbg_hub_clk_x_pntrs_7 |         10 |         10 |       0 |    0 |   16 |      0 |      0 |          0 |
+|                           gnxpm_cdc.gsync_stage[1].rd_stg_inst                     |           dbg_hub_synchronizer_ff__parameterized0_19 |          0 |          0 |       0 |    0 |    4 |      0 |      0 |          0 |
+|                           gnxpm_cdc.gsync_stage[1].wr_stg_inst                     |           dbg_hub_synchronizer_ff__parameterized0_20 |          0 |          0 |       0 |    0 |    4 |      0 |      0 |          0 |
+|                           gnxpm_cdc.gsync_stage[2].rd_stg_inst                     |           dbg_hub_synchronizer_ff__parameterized0_21 |          1 |          1 |       0 |    0 |    4 |      0 |      0 |          0 |
+|                           gnxpm_cdc.gsync_stage[2].wr_stg_inst                     |           dbg_hub_synchronizer_ff__parameterized0_22 |          1 |          1 |       0 |    0 |    4 |      0 |      0 |          0 |
+|                         gntv_or_sync_fifo.gl0.rd                                   |                     dbg_hub_rd_logic__parameterized0 |         14 |         14 |       0 |    0 |   19 |      0 |      0 |          0 |
+|                           gr1.gr1_int.rfwft                                        |                                      dbg_hub_rd_fwft |          7 |          7 |       0 |    0 |    8 |      0 |      0 |          0 |
+|                           gras.rsts                                                |                        dbg_hub_rd_status_flags_as_17 |          0 |          0 |       0 |    0 |    2 |      0 |      0 |          0 |
+|                           grhf.rhf                                                 |         dbg_hub_rd_handshaking_flags__parameterized0 |          0 |          0 |       0 |    0 |    1 |      0 |      0 |          0 |
+|                           rpntr                                                    |                               dbg_hub_rd_bin_cntr_18 |          7 |          7 |       0 |    0 |    8 |      0 |      0 |          0 |
+|                         gntv_or_sync_fifo.gl0.wr                                   |                     dbg_hub_wr_logic__parameterized0 |          5 |          5 |       0 |    0 |   15 |      0 |      0 |          0 |
+|                           gwas.wsts                                                |                        dbg_hub_wr_status_flags_as_14 |          2 |          2 |       0 |    0 |    2 |      0 |      0 |          0 |
+|                           gwhf.whf                                                 |                      dbg_hub_wr_handshaking_flags_15 |          0 |          0 |       0 |    0 |    1 |      0 |      0 |          0 |
+|                           wpntr                                                    |                               dbg_hub_wr_bin_cntr_16 |          3 |          3 |       0 |    0 |   12 |      0 |      0 |          0 |
+|                         gntv_or_sync_fifo.mem                                      |                       dbg_hub_memory__parameterized0 |         12 |          0 |      12 |    0 |   32 |      0 |      0 |          0 |
+|                           (gntv_or_sync_fifo.mem)                                  |                       dbg_hub_memory__parameterized0 |          0 |          0 |       0 |    0 |   16 |      0 |      0 |          0 |
+|                           gdm.dm_gen.dm                                            |                                      dbg_hub_dmem_13 |         12 |          0 |      12 |    0 |   16 |      0 |      0 |          0 |
+|                         rstblk                                                     |                          dbg_hub_reset_blk_ramfifo_8 |          4 |          4 |       0 |    0 |   16 |      0 |      0 |          0 |
+|                           (rstblk)                                                 |                          dbg_hub_reset_blk_ramfifo_8 |          0 |          0 |       0 |    0 |   12 |      0 |      0 |          0 |
+|                           ngwrdrst.grst.g7serrst.gwrrd_rst_sync_stage[1].rrst_inst |                            dbg_hub_synchronizer_ff_9 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |          0 |
+|                           ngwrdrst.grst.g7serrst.gwrrd_rst_sync_stage[1].wrst_inst |                           dbg_hub_synchronizer_ff_10 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |          0 |
+|                           ngwrdrst.grst.g7serrst.gwrrd_rst_sync_stage[2].rrst_inst |                           dbg_hub_synchronizer_ff_11 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |          0 |
+|                           ngwrdrst.grst.g7serrst.gwrrd_rst_sync_stage[2].wrst_inst |                           dbg_hub_synchronizer_ff_12 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |          0 |
+|             U_CMD6_WR                                                              |                           dbg_hub_xsdbm_v3_0_0_wrreg |         46 |         34 |      12 |    0 |  110 |      0 |      0 |          0 |
+|               (U_CMD6_WR)                                                          |                           dbg_hub_xsdbm_v3_0_0_wrreg |          2 |          2 |       0 |    0 |   20 |      0 |      0 |          0 |
+|               U_WR_FIFO                                                            |                          dbg_hub_xsdbm_v3_0_0_wrfifo |         44 |         32 |      12 |    0 |   90 |      0 |      0 |          0 |
+|                 (U_WR_FIFO)                                                        |                          dbg_hub_xsdbm_v3_0_0_wrfifo |          2 |          2 |       0 |    0 |    0 |      0 |      0 |          0 |
+|                 SUBCORE_FIFO.xsdbm_v3_0_0_wrfifo_inst                              |                       dbg_hub_fifo_generator_v13_1_5 |         42 |         30 |      12 |    0 |   90 |      0 |      0 |          0 |
+|                   (SUBCORE_FIFO.xsdbm_v3_0_0_wrfifo_inst)                          |                       dbg_hub_fifo_generator_v13_1_5 |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|                   inst_fifo_gen                                                    |                 dbg_hub_fifo_generator_v13_1_5_synth |         42 |         30 |      12 |    0 |   90 |      0 |      0 |          0 |
+|                     gconvfifo.rf                                                   |                           dbg_hub_fifo_generator_top |         42 |         30 |      12 |    0 |   90 |      0 |      0 |          0 |
+|                       grf.rf                                                       |                       dbg_hub_fifo_generator_ramfifo |         42 |         30 |      12 |    0 |   90 |      0 |      0 |          0 |
+|                         gntv_or_sync_fifo.gcx.clkx                                 |                                  dbg_hub_clk_x_pntrs |         11 |         11 |       0 |    0 |   32 |      0 |      0 |          0 |
+|                           (gntv_or_sync_fifo.gcx.clkx)                             |                                  dbg_hub_clk_x_pntrs |          9 |          9 |       0 |    0 |   16 |      0 |      0 |          0 |
+|                           gnxpm_cdc.gsync_stage[1].rd_stg_inst                     |              dbg_hub_synchronizer_ff__parameterized0 |          0 |          0 |       0 |    0 |    4 |      0 |      0 |          0 |
+|                           gnxpm_cdc.gsync_stage[1].wr_stg_inst                     |            dbg_hub_synchronizer_ff__parameterized0_4 |          0 |          0 |       0 |    0 |    4 |      0 |      0 |          0 |
+|                           gnxpm_cdc.gsync_stage[2].rd_stg_inst                     |            dbg_hub_synchronizer_ff__parameterized0_5 |          1 |          1 |       0 |    0 |    4 |      0 |      0 |          0 |
+|                           gnxpm_cdc.gsync_stage[2].wr_stg_inst                     |            dbg_hub_synchronizer_ff__parameterized0_6 |          1 |          1 |       0 |    0 |    4 |      0 |      0 |          0 |
+|                         gntv_or_sync_fifo.gl0.rd                                   |                                     dbg_hub_rd_logic |         10 |         10 |       0 |    0 |   11 |      0 |      0 |          0 |
+|                           gras.rsts                                                |                           dbg_hub_rd_status_flags_as |          2 |          2 |       0 |    0 |    2 |      0 |      0 |          0 |
+|                           grhf.rhf                                                 |                         dbg_hub_rd_handshaking_flags |          0 |          0 |       0 |    0 |    1 |      0 |      0 |          0 |
+|                           rpntr                                                    |                                  dbg_hub_rd_bin_cntr |          8 |          8 |       0 |    0 |    8 |      0 |      0 |          0 |
+|                         gntv_or_sync_fifo.gl0.wr                                   |                                     dbg_hub_wr_logic |          5 |          5 |       0 |    0 |   15 |      0 |      0 |          0 |
+|                           gwas.wsts                                                |                           dbg_hub_wr_status_flags_as |          2 |          2 |       0 |    0 |    2 |      0 |      0 |          0 |
+|                           gwhf.whf                                                 |                         dbg_hub_wr_handshaking_flags |          0 |          0 |       0 |    0 |    1 |      0 |      0 |          0 |
+|                           wpntr                                                    |                                  dbg_hub_wr_bin_cntr |          3 |          3 |       0 |    0 |   12 |      0 |      0 |          0 |
+|                         gntv_or_sync_fifo.mem                                      |                                       dbg_hub_memory |         12 |          0 |      12 |    0 |   16 |      0 |      0 |          0 |
+|                           gdm.dm_gen.dm                                            |                                         dbg_hub_dmem |         12 |          0 |      12 |    0 |   16 |      0 |      0 |          0 |
+|                         rstblk                                                     |                            dbg_hub_reset_blk_ramfifo |          4 |          4 |       0 |    0 |   16 |      0 |      0 |          0 |
+|                           (rstblk)                                                 |                            dbg_hub_reset_blk_ramfifo |          0 |          0 |       0 |    0 |   12 |      0 |      0 |          0 |
+|                           ngwrdrst.grst.g7serrst.gwrrd_rst_sync_stage[1].rrst_inst |                              dbg_hub_synchronizer_ff |          1 |          1 |       0 |    0 |    1 |      0 |      0 |          0 |
+|                           ngwrdrst.grst.g7serrst.gwrrd_rst_sync_stage[1].wrst_inst |                            dbg_hub_synchronizer_ff_1 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |          0 |
+|                           ngwrdrst.grst.g7serrst.gwrrd_rst_sync_stage[2].rrst_inst |                            dbg_hub_synchronizer_ff_2 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |          0 |
+|                           ngwrdrst.grst.g7serrst.gwrrd_rst_sync_stage[2].wrst_inst |                            dbg_hub_synchronizer_ff_3 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |          0 |
+|             U_CMD7_CTL                                                             |         dbg_hub_xsdbm_v3_0_0_ctl_reg__parameterized2 |          2 |          2 |       0 |    0 |   12 |      0 |      0 |          0 |
+|             U_CMD7_STAT                                                            |      dbg_hub_xsdbm_v3_0_0_stat_reg__parameterized0_0 |          4 |          4 |       0 |    0 |   18 |      0 |      0 |          0 |
+|             U_STATIC_STATUS                                                        |                dbg_hub_xsdbm_v3_0_0_if_static_status |          9 |          9 |       0 |    0 |    7 |      0 |      0 |          0 |
+|           U_XSDB_ADDRESS_CONTROLLER                                                |                        dbg_hub_xsdbm_v3_0_0_addr_ctl |         18 |         18 |       0 |    0 |   19 |      0 |      0 |          0 |
+|           U_XSDB_BURST_WD_LEN_CONTROLLER                                           |                 dbg_hub_xsdbm_v3_0_0_burst_wdlen_ctl |         23 |         23 |       0 |    0 |   20 |      0 |      0 |          0 |
+|           U_XSDB_BUS_CONTROLLER                                                    |                         dbg_hub_xsdbm_v3_0_0_bus_ctl |         70 |         70 |       0 |    0 |   48 |      0 |      0 |          0 |
+|             (U_XSDB_BUS_CONTROLLER)                                                |                         dbg_hub_xsdbm_v3_0_0_bus_ctl |         11 |         11 |       0 |    0 |   37 |      0 |      0 |          0 |
+|             U_RD_ABORT_FLAG                                                        |     dbg_hub_xsdbm_v3_0_0_bus_ctl_flg__parameterized0 |          7 |          7 |       0 |    0 |    1 |      0 |      0 |          0 |
+|             U_RD_REQ_FLAG                                                          |                     dbg_hub_xsdbm_v3_0_0_bus_ctl_flg |          6 |          6 |       0 |    0 |    2 |      0 |      0 |          0 |
+|             U_TIMER                                                                |                     dbg_hub_xsdbm_v3_0_0_bus_ctl_cnt |         47 |         47 |       0 |    0 |    8 |      0 |      0 |          0 |
+|           U_XSDB_BUS_MSTR2SL_PORT_IFACE                                            |                  dbg_hub_xsdbm_v3_0_0_bus_mstr2sl_if |          0 |          0 |       0 |    0 |   17 |      0 |      0 |          0 |
+|             (U_XSDB_BUS_MSTR2SL_PORT_IFACE)                                        |                  dbg_hub_xsdbm_v3_0_0_bus_mstr2sl_if |          0 |          0 |       0 |    0 |   17 |      0 |      0 |          0 |
+|             U_RD_DIN_BUS_MUX                                                       |                     dbg_hub_ltlib_v1_0_1_generic_mux |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|         CORE_XSDB.U_ICON                                                           |                            dbg_hub_xsdbm_v3_0_0_icon |         17 |         17 |       0 |    0 |   28 |      0 |      0 |          0 |
+|           (CORE_XSDB.U_ICON)                                                       |                            dbg_hub_xsdbm_v3_0_0_icon |          1 |          1 |       0 |    0 |    3 |      0 |      0 |          0 |
+|           U_CMD                                                                    |                      dbg_hub_xsdbm_v3_0_0_cmd_decode |          9 |          9 |       0 |    0 |   10 |      0 |      0 |          0 |
+|           U_STAT                                                                   |                            dbg_hub_xsdbm_v3_0_0_stat |          5 |          5 |       0 |    0 |    7 |      0 |      0 |          0 |
+|           U_SYNC                                                                   |                            dbg_hub_xsdbm_v3_0_0_sync |          3 |          3 |       0 |    0 |    8 |      0 |      0 |          0 |
+|         SWITCH_N_EXT_BSCAN.bscan_inst                                              |                           dbg_hub_ltlib_v1_0_1_bscan |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|         SWITCH_N_EXT_BSCAN.bscan_switch                                            |                    dbg_hub_xsdbm_v3_0_0_bscan_switch |        124 |        124 |       0 |    0 |  125 |      0 |      0 |          0 |
+|   net                                                                              |                                          network_top |       5031 |       5025 |       6 |    0 | 2437 |     20 |      8 |          2 |
+|     (net)                                                                          |                                          network_top |        347 |        341 |       6 |    0 |  603 |      0 |      4 |          0 |
+|     L1                                                                             |                                   conv_layer_generic |        780 |        780 |       0 |    0 |  349 |      0 |      2 |          0 |
+|     L2                                                                             |                   conv_layer_generic__parameterized0 |        811 |        811 |       0 |    0 |  364 |      2 |      0 |          0 |
+|     L3                                                                             |                   conv_layer_generic__parameterized1 |        808 |        808 |       0 |    0 |  363 |      2 |      0 |          0 |
+|     L4                                                                             |                                          dense_layer |        773 |        773 |       0 |    0 |  246 |     16 |      0 |          2 |
+|       u                                                                            |                   conv_layer_generic__parameterized2 |        773 |        773 |       0 |    0 |  246 |     16 |      0 |          2 |
+|     L5                                                                             |                          dense_layer__parameterized0 |        773 |        773 |       0 |    0 |  260 |      0 |      0 |          0 |
+|       u                                                                            |                   conv_layer_generic__parameterized3 |        773 |        773 |       0 |    0 |  260 |      0 |      0 |          0 |
+|     L6                                                                             |                          dense_layer__parameterized1 |        739 |        739 |       0 |    0 |  252 |      0 |      2 |          0 |
+|       u                                                                            |                   conv_layer_generic__parameterized4 |        739 |        739 |       0 |    0 |  252 |      0 |      2 |          0 |
+|   vio                                                                              |                                                vio_0 |        955 |        955 |       0 |    0 | 1755 |      0 |      0 |          0 |
+|     (vio)                                                                          |                                                vio_0 |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|     inst                                                                           |                                      vio_v3_0_24_vio |        955 |        955 |       0 |    0 | 1755 |      0 |      0 |          0 |
+|       (inst)                                                                       |                                      vio_v3_0_24_vio |          0 |          0 |       0 |    0 |   16 |      0 |      0 |          0 |
+|       DECODER_INST                                                                 |                                  vio_v3_0_24_decoder |         29 |         29 |       0 |    0 |   50 |      0 |      0 |          0 |
+|       PROBE_IN_INST                                                                |                             vio_v3_0_24_probe_in_one |        843 |        843 |       0 |    0 | 1513 |      0 |      0 |          0 |
+|       PROBE_IN_WIDTH_INST                                                          |                              vio_v3_0_24_probe_width |          3 |          3 |       0 |    0 |    6 |      0 |      0 |          0 |
+|       PROBE_OUT_ALL_INST                                                           |                            vio_v3_0_24_probe_out_all |          4 |          4 |       0 |    0 |    9 |      0 |      0 |          0 |
+|         (PROBE_OUT_ALL_INST)                                                       |                            vio_v3_0_24_probe_out_all |          2 |          2 |       0 |    0 |    5 |      0 |      0 |          0 |
+|         G_PROBE_OUT[0].PROBE_OUT0_INST                                             |                            vio_v3_0_24_probe_out_one |          1 |          1 |       0 |    0 |    2 |      0 |      0 |          0 |
+|         G_PROBE_OUT[1].PROBE_OUT0_INST                                             |                          vio_v3_0_24_probe_out_one_0 |          1 |          1 |       0 |    0 |    2 |      0 |      0 |          0 |
+|       U_XSDB_SLAVE                                                                 |                                   xsdbs_v1_0_3_xsdbs |         77 |         77 |       0 |    0 |  161 |      0 |      0 |          0 |
++------------------------------------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

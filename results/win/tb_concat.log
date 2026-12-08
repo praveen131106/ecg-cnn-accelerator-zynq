@@ -1,0 +1,7 @@
+command: iverilog -g2012 -I rtl -I results/demo -s tb_concat -o build/tb_concat.vvp rtl/conv_layer_generic.v rtl/dense_layer.v tb/tb_concat.v
+command: vvp -n build/tb_concat.vvp
+
+concat PAR=4: 207 vectors, 9936 values checked, mismatches 0, write errors 0, cycles/vector 5222 -> PASS
+tb/tb_concat.v:76: $finish called at 10815780000 (1ps)
+
+[wall time 30.7 s, run on Windows 2026-12-08 23:06:58]

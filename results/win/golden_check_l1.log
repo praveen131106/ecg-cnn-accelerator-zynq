@@ -1,0 +1,13 @@
+command: C:\Users\acer\Downloads\ecg_fpga\.venv-win\Scripts\python.exe python/golden_model.py check_l1
+
+  vec0_ds2_beat0             mismatches 0/2816
+  vec1_ds2_beat6_sveb        mismatches 0/2816
+  vec2_ds2_beat1905_veb      mismatches 0/2816
+  vec3_ds2_beat36715_peak    mismatches 0/2816
+  vec4_zeros                 mismatches 0/2816
+  vec5_extremes_alt          mismatches 0/2816
+  vec6_boundary_mixed        mismatches 0/2816
+  300 DS2 beats vs conv1d_layer1_hw(): checked
+LAYER-1 CHECK: PASS - 0 mismatches in 864512 values
+
+[wall time 5.7 s, run on Windows 2026-12-08 22:58:09]

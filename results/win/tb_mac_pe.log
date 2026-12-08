@@ -1,0 +1,7 @@
+command: iverilog -g2012 -I rtl -I results/demo -o build/tb_mac_pe.vvp rtl/mac_pe.v tb/tb_mac_pe.v
+command: vvp -n build/tb_mac_pe.vvp
+
+PASS - all 100 vectors matched
+tb/tb_mac_pe.v:51: $finish called at 1016000 (1ps)
+
+[wall time 0.4 s, run on Windows 2026-12-08 22:57:59]

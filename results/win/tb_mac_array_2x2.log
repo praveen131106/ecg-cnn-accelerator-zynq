@@ -1,0 +1,7 @@
+command: iverilog -g2012 -I rtl -I results/demo -o build/tb_mac_array_2x2.vvp rtl/mac_pe.v rtl/mac_array_2x2.v tb/tb_mac_array_2x2.v
+command: vvp -n build/tb_mac_array_2x2.vvp
+
+PASS - all 100 vectors matched
+tb/tb_mac_array_2x2.v:51: $finish called at 1016000 (1ps)
+
+[wall time 0.1 s, run on Windows 2026-12-08 22:58:00]

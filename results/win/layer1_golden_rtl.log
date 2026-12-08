@@ -1,0 +1,16 @@
+command: C:\Users\acer\Downloads\ecg_fpga\.venv-win\Scripts\python.exe scripts/verify_layer1_golden.py --beats 8
+
+calibrated right_shift_amount = 6   rtl OUT_SHIFT = 6   tb OUT_SHIFT = 6
+.mem weights match npz: True   .mem bias matches npz: True
+beat      0 (class    N): RTL-vs-Python mismatches = 0/2816  tb self-check=PASS  [outputs: 52.5% zero,  0.0% saturated]  OK
+beat      6 (class SVEB): RTL-vs-Python mismatches = 0/2816  tb self-check=PASS  [outputs: 52.5% zero,  0.0% saturated]  OK
+beat   1905 (class  VEB): RTL-vs-Python mismatches = 0/2816  tb self-check=PASS  [outputs: 64.1% zero,  0.0% saturated]  OK
+beat  16639 (class    F): RTL-vs-Python mismatches = 0/2816  tb self-check=PASS  [outputs: 51.1% zero,  0.0% saturated]  OK
+beat      1 (class    N): RTL-vs-Python mismatches = 0/2816  tb self-check=PASS  [outputs: 52.7% zero,  0.0% saturated]  OK
+beat      2 (class    N): RTL-vs-Python mismatches = 0/2816  tb self-check=PASS  [outputs: 50.2% zero,  0.0% saturated]  OK
+beat      3 (class    N): RTL-vs-Python mismatches = 0/2816  tb self-check=PASS  [outputs: 52.7% zero,  0.0% saturated]  OK
+beat      4 (class    N): RTL-vs-Python mismatches = 0/2816  tb self-check=PASS  [outputs: 52.4% zero,  0.0% saturated]  OK
+
+LAYER 1 GOLDEN CHECK: PASS - RTL matches the Python integer model exactly
+
+[wall time 2.9 s, run on Windows 2026-12-08 22:58:03]

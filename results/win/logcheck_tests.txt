@@ -1,0 +1,25 @@
+﻿Log-check tests, 2026-12-06 02:31, Windows (no Vivado). Shipped code tested directly.
+
+1) tclsh tools/test_logcheck.tcl vivado_pack/scripts/step1_synth.tcl <logs>  (the proc from step1_synth.tcl)
+run1_step1_synth_OLD_RTL.log: Synth-8-311 warning lines 100, Synth-8-3848 no-driver lines in rtl/ 100 -> log check FAIL
+    e.g. WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [E:/vivado_pack/rtl/conv_layer_generic.v:79]
+    e.g. WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [E:/vivado_pack/rtl/conv_layer_generic.v:79]
+run2_step1_synth_FIXED_RTL.log: Synth-8-311 warning lines 0, Synth-8-3848 no-driver lines in rtl/ 0 -> log check PASS
+
+2) vivado_pack\run_all.bat with a fake vivado.bat that copies a log to the -log path:
+   OLD real log         -> ===== FAILED: log check - "WARNING: [Synth 8-311]" lines ... (findstr printed 100 lines)
+   FIXED real log       -> ALL STEPS DONE (fake steps)
+   false positives only -> ALL STEPS DONE  (echoed '# error ... (Synth 8-311)' line + vio_0 sl_iport0 8-3848 line)
+   one rtl 8-3848 line  -> ===== FAILED: log check - "WARNING: [Synth 8-3848] ... does not have driver" in rtl\ ...
+
+3) vivado_pack/run_all.sh (Git bash) with a fake vivado script, same 4 logs:
+   OLD real log         -> FAILED: log check - Synth-8-311 lines: 100, Synth-8-3848 no-driver lines in rtl/: 100
+   FIXED real log       -> ALL STEPS DONE
+   false positives only -> ALL STEPS DONE
+   one rtl 8-3848 line  -> FAILED: log check - Synth-8-311 lines: 0, Synth-8-3848 no-driver lines in rtl/: 1
+
+4) tools/tcl_dryrun.tcl step1 (all Vivado commands stubbed, 50 FAKE cells):
+   OLD real log as step1 log   -> LOG CHECK FAILED: Synth-8-311 warning lines x100, Synth-8-3848 no-driver lines in rtl/ x100
+   FIXED real log as step1 log -> log check OK ... STEP 1 DONE (stub numbers deleted)
+
+None of this runs Vivado.

@@ -1,0 +1,63 @@
+# environments
+venv/
+.venv/
+.venv-win/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# raw dataset (re-downloadable from PhysioNet with python/download_dataset.py; never commit)
+data/mitdb/
+mitdb/
+*.dat
+*.atr
+*.hea
+# local archive (old copies, full-size photos and video); never committed
+_archive/
+# simulation scratch
+build/
+*.vvp
+*.vcd
+*.fst
+# Vivado output (bitstreams go to the GitHub Release, not into git)
+.Xil/
+*.jou
+/vivado*.log
+vivado_pack/**/vivado*.log
+vivado_pid*.str
+*.runs/
+*.cache/
+*.hw/
+*.sim/
+*.ip_user_files/
+*.gen/
+*.srcs/
+*.xpr
+*.dcp
+*.bit
+*.bin
+*.ltx
+vivado_pack/build/
+vivado_pack/.Xil/
+# regenerable training checkpoints (the frozen models/baseline_fp32.keras stays tracked)
+checkpoints/
+*.ckpt
+*.ckpt.*
+# video (never in git)
+*.mp4
+*.mov
+*.avi
+*.mkv
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+# Note: *.log is NOT ignored globally: the simulation and Vivado logs under results/ are evidence.
+# frozen processed dataset (about 32 MB each): attached to the GitHub Release v1.0, not in git
+data/processed/ds1.npz
+data/processed/ds2.npz
+data/processed/rr_norm.npz
+weights/int8_quantized.npz

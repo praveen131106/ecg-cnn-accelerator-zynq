@@ -1,0 +1,12 @@
+# Python packages the project imports (found by reading python/*.py).
+# Loose lower bounds on purpose. Install with:
+#   python -m venv .venv && .venv/bin/pip install -r requirements.txt   (Windows: .venv\Scripts\pip)
+# TensorFlow >= 2.16 is only needed for training and scripts/verify_project.py (Keras 3 model).
+numpy
+scipy
+scikit-learn
+pandas
+matplotlib
+wfdb
+# models/baseline_fp32.keras was saved in the Keras 3 format -> TensorFlow >= 2.16
+tensorflow>=2.16

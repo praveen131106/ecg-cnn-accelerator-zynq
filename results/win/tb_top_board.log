@@ -1,0 +1,13 @@
+command: iverilog -g2012 -I rtl -I results/demo -s tb_top_board -o build/tb_top_board.vvp rtl/conv_layer_generic.v rtl/dense_layer.v rtl/argmax5.v rtl/network_top.v rtl/top_board.v tb/tb_top_board.v
+command: vvp -n build/tb_top_board.vvp
+
+ROM check: 34632 of 36800 beat bytes are non-zero; label classes present mask = 11111
+beats_done 200 (expect 200), match_golden 200 (expect 200), correct_label 125 (expect 125)
+hist_pred  N,S,V,F,Q = 95,30,58,17,0 (expect 95,30,58,17,0)
+hist_label N,S,V,F,Q = 49,48,48,48,7 (expect 49,48,48,48,7)
+cycles: network total 20365600 = 101828 per beat (last beat 101828); whole run incl. loading 20403400
+LEDs LD7..LD0 = 00111011  (LD0 finished, LD1 all-match, LD2 running, LD3 ROM non-zero, LD4 locked, LD5 correct-count OK, LD6 heartbeat, LD7 error)
+top_board: 200 beats, match_golden 200/200, correct_label 125 (golden 125), checks failed 0 -> PASS
+tb/tb_top_board.v:94: $finish called at 204034095000 (1ps)
+
+[wall time 982.3 s, run on Windows 2026-12-08 23:25:19]

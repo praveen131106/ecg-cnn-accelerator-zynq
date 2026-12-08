@@ -1,0 +1,1009 @@
+icrosoft Windows [Version 10.0.26300.10075]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\potta>call E:\Vivado\2023.2\settings64.bat
+
+C:\Users\potta>cd /d E:\vivado_pack
+
+E:\vivado_pack>run_all.bat
+
+===== step1_synth  started 06-12-2026  1:34:47.11 =====
+ECHO is off.
+ECHO is off.
+
+****** Vivado v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source {scripts\step1_synth.tcl}
+# set CLOCK_PERIOD 10.0
+# set PAR  4
+# set PART xc7z020clg484-1
+# set TOP  top_board
+# set pack  [file normalize [file join [file dirname [info script]] ..]]
+# set build [file join $pack build]
+# set rpt   [file join $pack reports]
+# set gen   [file join $build gen]
+# file mkdir $build $rpt $gen
+# set CLK_DIV_X8 [expr {int(round($CLOCK_PERIOD * 8.0))}]
+# if {abs($CLK_DIV_X8 / 8.0 - $CLOCK_PERIOD) > 1e-6 || $CLK_DIV_X8 < 16 || $CLK_DIV_X8 > 1024} {
+#     error "CLOCK_PERIOD=$CLOCK_PERIOD is not a multiple of 0.125 ns between 2 and 128"
+# }
+# puts "INFO: core clock period $CLOCK_PERIOD ns ([format %.2f [expr {1000.0 / $CLOCK_PERIOD}]] MHz), CLK_DIV_X8=$CLK_DIV_X8, PAR=$PAR"
+INFO: core clock period 10.0 ns (100.00 MHz), CLK_DIV_X8=80, PAR=4
+# proc strip_v_comments {t} {
+#     regsub -all {/\*.*?\*/} $t {} t
+#     regsub -all {//[^\n]*} $t {} t
+#     return $t
+# }
+# proc initial_bodies {t} {
+#     set res {}
+#     foreach idx [regexp -all -indices -inline {\minitial\M} $t] {
+#         set rest [string range $t [expr {[lindex $idx 1] + 1}] end]
+#         if {[regexp {^\s*begin\M} $rest]} {
+#             set depth 0; set stop [string length $rest]
+#             foreach w [regexp -all -indices -inline {\m(begin|end)\M} $rest] {
+#                 set word [string range $rest [lindex $w 0] [lindex $w 1]]
+#                 if {$word eq "begin"} { incr depth } elseif {$word eq "end"} { incr depth -1 }
+#                 if {$word in {begin end} && $depth == 0} { set stop [lindex $w 1]; break }
+#             }
+#             lappend res [string range $rest 0 $stop]
+#         } else {
+#             lappend res [string range $rest 0 [string first ";" $rest]]
+#         }
+#     }
+#     return $res
+# }
+# set preflight_bad {}
+# foreach f [glob [file join $pack rtl *.v]] {
+#     set fi [open $f r]; set t [strip_v_comments [read $fi]]; close $fi
+#     foreach body [initial_bodies $t] {
+#         foreach stmt [split $body ";"] {
+#             set st [string trim $stmt]
+#             if {[regexp {^(begin\s+)?\$readmem[hb]\s*\(} $st]} { continue }
+#             if {[regexp {\m(for|while|repeat)\s*\(} $st] ||
+#                 [regexp {\w\s*\[[^\]]*\]\s*(\[[^\]]*\]\s*)?<?=([^=]|$)} $st] ||
+#                 [regexp {(^|[^<>=!])=([^=][^;]*)?\w\s*\[} $st]} {
+#                 lappend preflight_bad "[file tail $f]: [string range [regsub -all {\s+} $st { }] 0 89]"
+#             }
+#         }
+#     }
+# }
+# if {[llength $preflight_bad] > 0} {
+#     foreach b $preflight_bad { puts "PREFLIGHT: non-constant statement in an initial block: $b" }
+#     error "PREFLIGHT FAILED: Vivado would ignore these initial-block statements (Synth 8-311). Use \$readmemh + a synchronous read instead."
+# }
+# puts "INFO: preflight OK - initial blocks contain only \$readmem calls / constants"
+INFO: preflight OK - initial blocks contain only $readmem calls / constants
+# set memdir [file join $pack mem]
+# foreach vh {net_params.vh demo_params.vh} {
+#     set fi [open [file join $pack rtl_templates $vh] r]; set txt [read $fi]; close $fi
+#     set txt [string map [list "\"mem/" "\"$memdir/"] $txt]
+#     foreach {all p} [regexp -all -inline {"([^"]+\.mem)"} $txt] {
+#         if {![file exists $p]} { error "memory file not found: $p" }
+#     }
+#     set fo [open [file join $gen $vh] w]; puts -nonewline $fo $txt; close $fo
+#     puts "INFO: wrote [file join $gen $vh]"
+# }
+INFO: wrote E:/vivado_pack/build/gen/net_params.vh
+INFO: wrote E:/vivado_pack/build/gen/demo_params.vh
+# create_project -force ecg_board [file join $build proj] -part $PART
+create_project: Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 470.367 ; gain = 184.363
+# set_property target_language Verilog [current_project]
+# add_files -norecurse [glob [file join $pack rtl *.v]]
+# set_property include_dirs [list $gen] [current_fileset]
+# add_files -fileset constrs_1 -norecurse [file join $pack constraints zedboard_top.xdc]
+# create_ip -name vio -vendor xilinx.com -library ip -module_name vio_0
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'E:/Vivado/2023.2/data/ip'.
+# set_property -dict [list \
+#     CONFIG.C_NUM_PROBE_IN  {8} \
+#     CONFIG.C_NUM_PROBE_OUT {2} \
+#     CONFIG.C_PROBE_IN0_WIDTH {16} \
+#     CONFIG.C_PROBE_IN1_WIDTH {16} \
+#     CONFIG.C_PROBE_IN2_WIDTH {16} \
+#     CONFIG.C_PROBE_IN3_WIDTH {48} \
+#     CONFIG.C_PROBE_IN4_WIDTH {80} \
+#     CONFIG.C_PROBE_IN5_WIDTH {80} \
+#     CONFIG.C_PROBE_IN6_WIDTH {8} \
+#     CONFIG.C_PROBE_IN7_WIDTH {32} \
+#     CONFIG.C_PROBE_OUT0_WIDTH {1} \
+#     CONFIG.C_PROBE_OUT1_WIDTH {1} \
+# ] [get_ips vio_0]
+# set_property generate_synth_checkpoint false [get_files vio_0.xci]
+# generate_target all [get_ips vio_0]
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'vio_0'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'vio_0'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'vio_0'...
+INFO: [IP_Flow 19-1686] Generating 'Change Log' target for IP 'vio_0'...
+# synth_design -top $TOP -part $PART -include_dirs [list $gen] \
+#     -verilog_define BOARD_BUILD=1 \
+#     -generic CLK_DIV_X8=$CLK_DIV_X8 -generic PAR=$PAR
+Command: synth_design -top top_board -part xc7z020clg484-1 -include_dirs E:/vivado_pack/build/gen -verilog_define BOARD_BUILD=1 -generic CLK_DIV_X8=80 -generic PAR=4
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg484-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 7948
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 1366.418 ; gain = 437.777
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'top_board' [E:/vivado_pack/rtl/top_board.v:23]
+        Parameter PAR bound to: 4 - type: integer
+        Parameter CLK_DIV_X8 bound to: 80 - type: integer
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/demo_beats.mem' is read successfully [E:/vivado_pack/rtl/top_board.v:74]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/demo_meta.mem' is read successfully [E:/vivado_pack/rtl/top_board.v:75]
+INFO: [Synth 8-6157] synthesizing module 'MMCME2_BASE' [E:/Vivado/2023.2/scripts/rt/data/unisim_comp.v:82294]
+        Parameter CLKFBOUT_MULT_F bound to: 10.000000 - type: double
+        Parameter CLKIN1_PERIOD bound to: 10.000000 - type: double
+        Parameter CLKOUT0_DIVIDE_F bound to: 10.000000 - type: double
+        Parameter DIVCLK_DIVIDE bound to: 1 - type: integer
+INFO: [Synth 8-6155] done synthesizing module 'MMCME2_BASE' (0#1) [E:/Vivado/2023.2/scripts/rt/data/unisim_comp.v:82294]
+INFO: [Synth 8-6157] synthesizing module 'BUFG' [E:/Vivado/2023.2/scripts/rt/data/unisim_comp.v:1951]
+INFO: [Synth 8-6155] done synthesizing module 'BUFG' (0#1) [E:/Vivado/2023.2/scripts/rt/data/unisim_comp.v:1951]
+INFO: [Synth 8-6157] synthesizing module 'network_top' [E:/vivado_pack/rtl/network_top.v:16]
+        Parameter PAR bound to: 4 - type: integer
+INFO: [Synth 8-6157] synthesizing module 'conv_layer_generic' [E:/vivado_pack/rtl/conv_layer_generic.v:28]
+        Parameter K bound to: 5 - type: integer
+        Parameter CIN bound to: 1 - type: integer
+        Parameter COUT bound to: 16 - type: integer
+        Parameter LIN bound to: 180 - type: integer
+        Parameter POOL bound to: 1 - type: integer
+        Parameter RELU_REQ bound to: 1 - type: integer
+        Parameter R_SHIFT bound to: 6 - type: integer
+        Parameter PAR bound to: 4 - type: integer
+        Parameter WFILE bound to: E:/vivado_pack/mem/conv1d_weights.mem - type: string
+        Parameter BFILE bound to: E:/vivado_pack/mem/conv1d_bias32.mem - type: string
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/conv1d_bias32.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:72]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/conv1d_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/conv1d_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/conv1d_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/conv1d_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-6155] done synthesizing module 'conv_layer_generic' (0#1) [E:/vivado_pack/rtl/conv_layer_generic.v:28]
+INFO: [Synth 8-6157] synthesizing module 'conv_layer_generic__parameterized0' [E:/vivado_pack/rtl/conv_layer_generic.v:28]
+        Parameter K bound to: 5 - type: integer
+        Parameter CIN bound to: 16 - type: integer
+        Parameter COUT bound to: 32 - type: integer
+        Parameter LIN bound to: 88 - type: integer
+        Parameter POOL bound to: 1 - type: integer
+        Parameter RELU_REQ bound to: 1 - type: integer
+        Parameter R_SHIFT bound to: 8 - type: integer
+        Parameter PAR bound to: 4 - type: integer
+        Parameter WFILE bound to: E:/vivado_pack/mem/conv1d_1_weights.mem - type: string
+        Parameter BFILE bound to: E:/vivado_pack/mem/conv1d_1_bias32.mem - type: string
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/conv1d_1_bias32.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:72]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/conv1d_1_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/conv1d_1_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/conv1d_1_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/conv1d_1_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-6155] done synthesizing module 'conv_layer_generic__parameterized0' (0#1) [E:/vivado_pack/rtl/conv_layer_generic.v:28]
+INFO: [Synth 8-6157] synthesizing module 'conv_layer_generic__parameterized1' [E:/vivado_pack/rtl/conv_layer_generic.v:28]
+        Parameter K bound to: 3 - type: integer
+        Parameter CIN bound to: 32 - type: integer
+        Parameter COUT bound to: 32 - type: integer
+        Parameter LIN bound to: 42 - type: integer
+        Parameter POOL bound to: 1 - type: integer
+        Parameter RELU_REQ bound to: 1 - type: integer
+        Parameter R_SHIFT bound to: 7 - type: integer
+        Parameter PAR bound to: 4 - type: integer
+        Parameter WFILE bound to: E:/vivado_pack/mem/conv1d_2_weights.mem - type: string
+        Parameter BFILE bound to: E:/vivado_pack/mem/conv1d_2_bias32.mem - type: string
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/conv1d_2_bias32.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:72]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/conv1d_2_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/conv1d_2_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/conv1d_2_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/conv1d_2_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-6155] done synthesizing module 'conv_layer_generic__parameterized1' (0#1) [E:/vivado_pack/rtl/conv_layer_generic.v:28]
+INFO: [Synth 8-6157] synthesizing module 'dense_layer' [E:/vivado_pack/rtl/dense_layer.v:7]
+        Parameter NIN bound to: 640 - type: integer
+        Parameter NOUT bound to: 32 - type: integer
+        Parameter RELU_REQ bound to: 1 - type: integer
+        Parameter R_SHIFT bound to: 9 - type: integer
+        Parameter PAR bound to: 4 - type: integer
+        Parameter WFILE bound to: E:/vivado_pack/mem/dense_weights.mem - type: string
+        Parameter BFILE bound to: E:/vivado_pack/mem/dense_bias32.mem - type: string
+INFO: [Synth 8-6157] synthesizing module 'conv_layer_generic__parameterized2' [E:/vivado_pack/rtl/conv_layer_generic.v:28]
+        Parameter K bound to: 1 - type: integer
+        Parameter CIN bound to: 640 - type: integer
+        Parameter COUT bound to: 32 - type: integer
+        Parameter LIN bound to: 1 - type: integer
+        Parameter POOL bound to: 0 - type: integer
+        Parameter RELU_REQ bound to: 1 - type: integer
+        Parameter R_SHIFT bound to: 9 - type: integer
+        Parameter LSH_SPLIT bound to: 0 - type: integer
+        Parameter LSH_LO bound to: 0 - type: integer
+        Parameter LSH_HI bound to: 0 - type: integer
+        Parameter PAR bound to: 4 - type: integer
+        Parameter WFILE bound to: E:/vivado_pack/mem/dense_weights.mem - type: string
+        Parameter BFILE bound to: E:/vivado_pack/mem/dense_bias32.mem - type: string
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/dense_bias32.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:72]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/dense_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/dense_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/dense_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/dense_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-6155] done synthesizing module 'conv_layer_generic__parameterized2' (0#1) [E:/vivado_pack/rtl/conv_layer_generic.v:28]
+INFO: [Synth 8-6155] done synthesizing module 'dense_layer' (0#1) [E:/vivado_pack/rtl/dense_layer.v:7]
+INFO: [Synth 8-6157] synthesizing module 'dense_layer__parameterized0' [E:/vivado_pack/rtl/dense_layer.v:7]
+        Parameter NIN bound to: 4 - type: integer
+        Parameter NOUT bound to: 16 - type: integer
+        Parameter RELU_REQ bound to: 1 - type: integer
+        Parameter R_SHIFT bound to: 7 - type: integer
+        Parameter LSH_SPLIT bound to: 3 - type: integer
+        Parameter LSH_LO bound to: 1 - type: integer
+        Parameter LSH_HI bound to: 0 - type: integer
+        Parameter PAR bound to: 4 - type: integer
+        Parameter WFILE bound to: E:/vivado_pack/mem/dense_1_weights.mem - type: string
+        Parameter BFILE bound to: E:/vivado_pack/mem/dense_1_bias32.mem - type: string
+INFO: [Synth 8-6157] synthesizing module 'conv_layer_generic__parameterized3' [E:/vivado_pack/rtl/conv_layer_generic.v:28]
+        Parameter K bound to: 1 - type: integer
+        Parameter CIN bound to: 4 - type: integer
+        Parameter COUT bound to: 16 - type: integer
+        Parameter LIN bound to: 1 - type: integer
+        Parameter POOL bound to: 0 - type: integer
+        Parameter RELU_REQ bound to: 1 - type: integer
+        Parameter R_SHIFT bound to: 7 - type: integer
+        Parameter LSH_SPLIT bound to: 3 - type: integer
+        Parameter LSH_LO bound to: 1 - type: integer
+        Parameter LSH_HI bound to: 0 - type: integer
+        Parameter PAR bound to: 4 - type: integer
+        Parameter WFILE bound to: E:/vivado_pack/mem/dense_1_weights.mem - type: string
+        Parameter BFILE bound to: E:/vivado_pack/mem/dense_1_bias32.mem - type: string
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/dense_1_bias32.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:72]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/dense_1_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/dense_1_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/dense_1_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/dense_1_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-6155] done synthesizing module 'conv_layer_generic__parameterized3' (0#1) [E:/vivado_pack/rtl/conv_layer_generic.v:28]
+INFO: [Synth 8-6155] done synthesizing module 'dense_layer__parameterized0' (0#1) [E:/vivado_pack/rtl/dense_layer.v:7]
+INFO: [Synth 8-6157] synthesizing module 'dense_layer__parameterized1' [E:/vivado_pack/rtl/dense_layer.v:7]
+        Parameter NIN bound to: 48 - type: integer
+        Parameter NOUT bound to: 5 - type: integer
+        Parameter RELU_REQ bound to: 0 - type: integer
+        Parameter R_SHIFT bound to: 0 - type: integer
+        Parameter LSH_SPLIT bound to: 32 - type: integer
+        Parameter LSH_LO bound to: 2 - type: integer
+        Parameter LSH_HI bound to: 0 - type: integer
+        Parameter PAR bound to: 4 - type: integer
+        Parameter WFILE bound to: E:/vivado_pack/mem/dense_2_weights.mem - type: string
+        Parameter BFILE bound to: E:/vivado_pack/mem/dense_2_bias32.mem - type: string
+INFO: [Synth 8-6157] synthesizing module 'conv_layer_generic__parameterized4' [E:/vivado_pack/rtl/conv_layer_generic.v:28]
+        Parameter K bound to: 1 - type: integer
+        Parameter CIN bound to: 48 - type: integer
+        Parameter COUT bound to: 5 - type: integer
+        Parameter LIN bound to: 1 - type: integer
+        Parameter POOL bound to: 0 - type: integer
+        Parameter RELU_REQ bound to: 0 - type: integer
+        Parameter R_SHIFT bound to: 0 - type: integer
+        Parameter LSH_SPLIT bound to: 32 - type: integer
+        Parameter LSH_LO bound to: 2 - type: integer
+        Parameter LSH_HI bound to: 0 - type: integer
+        Parameter PAR bound to: 4 - type: integer
+        Parameter WFILE bound to: E:/vivado_pack/mem/dense_2_weights.mem - type: string
+        Parameter BFILE bound to: E:/vivado_pack/mem/dense_2_bias32.mem - type: string
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/dense_2_bias32.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:72]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/dense_2_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/dense_2_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/dense_2_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-3876] $readmem data file 'E:/vivado_pack/mem/dense_2_weights.mem' is read successfully [E:/vivado_pack/rtl/conv_layer_generic.v:91]
+INFO: [Synth 8-6155] done synthesizing module 'conv_layer_generic__parameterized4' (0#1) [E:/vivado_pack/rtl/conv_layer_generic.v:28]
+INFO: [Synth 8-6155] done synthesizing module 'dense_layer__parameterized1' (0#1) [E:/vivado_pack/rtl/dense_layer.v:7]
+INFO: [Synth 8-6157] synthesizing module 'argmax5' [E:/vivado_pack/rtl/argmax5.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'argmax5' (0#1) [E:/vivado_pack/rtl/argmax5.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'network_top' (0#1) [E:/vivado_pack/rtl/network_top.v:16]
+INFO: [Synth 8-6157] synthesizing module 'vio_0' [e:/vivado_pack/build/proj/ecg_board.gen/sources_1/ip/vio_0/synth/vio_0.v:49]
+INFO: [Synth 8-6155] done synthesizing module 'vio_0' (0#1) [e:/vivado_pack/build/proj/ecg_board.gen/sources_1/ip/vio_0/synth/vio_0.v:49]
+INFO: [Synth 8-6155] done synthesizing module 'top_board' (0#1) [E:/vivado_pack/rtl/top_board.v:23]
+WARNING: [Synth 8-6014] Unused sequential element prod_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:138]
+WARNING: [Synth 8-6014] Unused sequential element pext_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:139]
+WARNING: [Synth 8-6014] Unused sequential element co_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:170]
+WARNING: [Synth 8-6014] Unused sequential element bias_v_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:172]
+WARNING: [Synth 8-6014] Unused sequential element va_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:173]
+WARNING: [Synth 8-6014] Unused sequential element r1_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:175]
+WARNING: [Synth 8-6014] Unused sequential element v0_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:177]
+WARNING: [Synth 8-6014] Unused sequential element r0_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:178]
+WARNING: [Synth 8-6014] Unused sequential element prod_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:138]
+WARNING: [Synth 8-6014] Unused sequential element pext_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:139]
+WARNING: [Synth 8-6014] Unused sequential element co_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:170]
+WARNING: [Synth 8-6014] Unused sequential element bias_v_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:172]
+WARNING: [Synth 8-6014] Unused sequential element va_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:173]
+WARNING: [Synth 8-6014] Unused sequential element r1_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:175]
+WARNING: [Synth 8-6014] Unused sequential element v0_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:177]
+WARNING: [Synth 8-6014] Unused sequential element r0_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:178]
+WARNING: [Synth 8-6014] Unused sequential element prod_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:138]
+WARNING: [Synth 8-6014] Unused sequential element pext_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:139]
+WARNING: [Synth 8-6014] Unused sequential element co_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:170]
+WARNING: [Synth 8-6014] Unused sequential element bias_v_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:172]
+WARNING: [Synth 8-6014] Unused sequential element va_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:173]
+WARNING: [Synth 8-6014] Unused sequential element r1_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:175]
+WARNING: [Synth 8-6014] Unused sequential element v0_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:177]
+WARNING: [Synth 8-6014] Unused sequential element r0_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:178]
+WARNING: [Synth 8-6014] Unused sequential element tt_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:129]
+WARNING: [Synth 8-6014] Unused sequential element prod_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:138]
+WARNING: [Synth 8-6014] Unused sequential element pext_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:139]
+WARNING: [Synth 8-6014] Unused sequential element co_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:170]
+WARNING: [Synth 8-6014] Unused sequential element bias_v_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:172]
+WARNING: [Synth 8-6014] Unused sequential element va_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:173]
+WARNING: [Synth 8-6014] Unused sequential element r1_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:175]
+WARNING: [Synth 8-6014] Unused sequential element tt_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:129]
+WARNING: [Synth 8-6014] Unused sequential element prod_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:138]
+WARNING: [Synth 8-6014] Unused sequential element pext_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:139]
+WARNING: [Synth 8-6014] Unused sequential element co_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:170]
+WARNING: [Synth 8-6014] Unused sequential element bias_v_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:172]
+WARNING: [Synth 8-6014] Unused sequential element va_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:173]
+WARNING: [Synth 8-6014] Unused sequential element r1_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:175]
+WARNING: [Synth 8-6014] Unused sequential element tt_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:129]
+WARNING: [Synth 8-6014] Unused sequential element prod_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:138]
+WARNING: [Synth 8-6014] Unused sequential element pext_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:139]
+WARNING: [Synth 8-6014] Unused sequential element co_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:170]
+WARNING: [Synth 8-6014] Unused sequential element bias_v_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:172]
+WARNING: [Synth 8-6014] Unused sequential element va_reg was removed.  [E:/vivado_pack/rtl/conv_layer_generic.v:173]
+WARNING: [Synth 8-4767] Trying to implement RAM 'bcat_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+Reason is one or more of the following :
+        1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process.
+        2: Unable to determine number of words or word size in RAM.
+        3: No valid read/write found for RAM.
+RAM "bcat_reg" dissolved into registers
+WARNING: [Synth 8-3848] Net sl_iport0 in module/entity vio_0 does not have driver. [e:/vivado_pack/build/proj/ecg_board.gen/sources_1/ip/vio_0/synth/vio_0.v:81]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'vio'. This will prevent further optimization [E:/vivado_pack/rtl/top_board.v:188]
+WARNING: [Synth 8-6014] Unused sequential element run_cycles_reg was removed.  [E:/vivado_pack/rtl/top_board.v:118]
+WARNING: [Synth 8-3936] Found unconnected internal register 'meta_q_reg' and it is trimmed from '8' to '6' bits. [E:/vivado_pack/rtl/top_board.v:82]
+WARNING: [Synth 8-7129] Port Bus_rst in module vio_v3_0_24_probe_out_one is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Read in module vio_v3_0_24_probe_out_one is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Bus_Data_in[15] in module vio_v3_0_24_probe_out_one is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Bus_Data_in[14] in module vio_v3_0_24_probe_out_one is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Bus_Data_in[13] in module vio_v3_0_24_probe_out_one is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Bus_Data_in[12] in module vio_v3_0_24_probe_out_one is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Bus_Data_in[11] in module vio_v3_0_24_probe_out_one is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Bus_Data_in[10] in module vio_v3_0_24_probe_out_one is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Bus_Data_in[9] in module vio_v3_0_24_probe_out_one is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Bus_Data_in[8] in module vio_v3_0_24_probe_out_one is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Bus_Data_in[7] in module vio_v3_0_24_probe_out_one is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Bus_Data_in[6] in module vio_v3_0_24_probe_out_one is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Bus_Data_in[5] in module vio_v3_0_24_probe_out_one is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Bus_Data_in[4] in module vio_v3_0_24_probe_out_one is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Bus_Data_in[3] in module vio_v3_0_24_probe_out_one is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Bus_Data_in[2] in module vio_v3_0_24_probe_out_one is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Bus_Data_in[1] in module vio_v3_0_24_probe_out_one is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Internal_cnt_rst in module vio_v3_0_24_probe_out_one is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in8[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in9[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in10[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in11[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in12[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in13[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in14[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in15[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in16[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in17[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in18[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in19[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in20[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in21[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in22[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in23[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in24[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in25[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in26[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in27[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in28[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in29[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in30[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in31[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in32[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in33[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in34[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in35[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in36[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in37[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in38[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in39[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in40[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in41[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in42[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in43[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in44[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in45[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in46[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in47[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in48[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in49[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in50[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in51[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in52[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in53[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in54[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in55[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in56[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in57[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in58[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in59[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in60[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in61[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in62[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in63[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in64[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in65[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in66[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in67[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in68[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in69[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in70[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in71[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in72[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in73[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in74[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in75[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in76[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in77[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in78[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in79[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in80[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in81[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in82[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in83[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in84[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in85[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in86[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in87[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in88[0] in module vio_v3_0_24_vio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port probe_in89[0] in module vio_v3_0_24_vio is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1651.938 ; gain = 723.297
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 1651.938 ; gain = 723.297
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 1651.938 ; gain = 723.297
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.105 . Memory (MB): peak = 1651.938 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 1 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [e:/vivado_pack/build/proj/ecg_board.gen/sources_1/ip/vio_0/vio_0.xdc] for cell 'vio'
+Finished Parsing XDC File [e:/vivado_pack/build/proj/ecg_board.gen/sources_1/ip/vio_0/vio_0.xdc] for cell 'vio'
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [e:/vivado_pack/build/proj/ecg_board.gen/sources_1/ip/vio_0/vio_0.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/top_board_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/top_board_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Parsing XDC File [E:/vivado_pack/constraints/zedboard_top.xdc]
+Finished Parsing XDC File [E:/vivado_pack/constraints/zedboard_top.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [E:/vivado_pack/constraints/zedboard_top.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/top_board_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/top_board_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+INFO: [Timing 38-2] Deriving generated clocks
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1749.516 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 1 instances were transformed.
+  MMCME2_BASE => MMCME2_ADV: 1 instance
+
+The system cannot find the path specified.
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.098 . Memory (MB): peak = 1749.516 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:33 ; elapsed = 00:00:35 . Memory (MB): peak = 1749.516 ; gain = 820.875
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg484-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:33 ; elapsed = 00:00:35 . Memory (MB): peak = 1749.516 ; gain = 820.875
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+Applied set_property KEEP_HIERARCHY = SOFT for vio. (constraint file  auto generated constraint).
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:33 ; elapsed = 00:00:35 . Memory (MB): peak = 1749.516 ; gain = 820.875
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'top_board'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:45 ; elapsed = 00:00:48 . Memory (MB): peak = 1749.516 ; gain = 820.875
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics
+---------------------------------------------------------------------------------
+Detailed RTL Component Info :
++---Adders :
+           2 Input   48 Bit       Adders := 1
+           2 Input   32 Bit       Adders := 33
+           2 Input   16 Bit       Adders := 37
+           2 Input    9 Bit       Adders := 1
+           2 Input    7 Bit       Adders := 1
+           2 Input    4 Bit       Adders := 1
+           2 Input    3 Bit       Adders := 1
+           2 Input    2 Bit       Adders := 1
++---Registers :
+                      296 Bit    Registers := 3
+                      128 Bit    Registers := 1
+                       48 Bit    Registers := 1
+                       32 Bit    Registers := 48
+                       16 Bit    Registers := 112
+                       15 Bit    Registers := 1
+                        9 Bit    Registers := 1
+                        8 Bit    Registers := 80
+                        7 Bit    Registers := 2
+                        6 Bit    Registers := 2
+                        5 Bit    Registers := 6
+                        4 Bit    Registers := 2
+                        3 Bit    Registers := 9
+                        2 Bit    Registers := 2
+                        1 Bit    Registers := 81
++---RAMs :
+                      11K Bit   (1408 X 8 bit)          RAMs := 1
+                      10K Bit   (1344 X 8 bit)          RAMs := 1
+                       5K Bit   (640 X 8 bit)          RAMs := 1
+                       1K Bit   (180 X 8 bit)          RAMs := 1
+                       32 Bit   (4 X 8 bit)          RAMs := 1
++---ROMs :
+                            ROMs := 21
++---Muxes :
+           2 Input  384 Bit        Muxes := 1
+           2 Input   48 Bit        Muxes := 1
+           8 Input   48 Bit        Muxes := 1
+          17 Input   32 Bit        Muxes := 2
+           8 Input   32 Bit        Muxes := 24
+           4 Input   32 Bit        Muxes := 9
+           2 Input   32 Bit        Muxes := 17
+           6 Input   32 Bit        Muxes := 1
+           8 Input   16 Bit        Muxes := 37
+           2 Input   16 Bit        Muxes := 24
+           4 Input   15 Bit        Muxes := 1
+           8 Input    9 Bit        Muxes := 1
+           2 Input    8 Bit        Muxes := 109
+         201 Input    8 Bit        Muxes := 1
+           2 Input    6 Bit        Muxes := 4
+           8 Input    3 Bit        Muxes := 7
+           2 Input    3 Bit        Muxes := 4
+           3 Input    3 Bit        Muxes := 6
+           3 Input    2 Bit        Muxes := 1
+           2 Input    2 Bit        Muxes := 1
+           8 Input    1 Bit        Muxes := 115
+           2 Input    1 Bit        Muxes := 56
+           3 Input    1 Bit        Muxes := 2
+           4 Input    1 Bit        Muxes := 4
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+DSP Report: Generating DSP in_a, operation Mode is: C'+(D'+A2)*(B:0x280).
+DSP Report: register k_reg is absorbed into DSP in_a.
+DSP Report: register p_reg is absorbed into DSP in_a.
+DSP Report: register ci_reg is absorbed into DSP in_a.
+DSP Report: operator in_a is absorbed into DSP in_a.
+DSP Report: operator in_a0 is absorbed into DSP in_a.
+DSP Report: operator in_a1 is absorbed into DSP in_a.
+DSP Report: Generating DSP kc_a0, operation Mode is: C'+A2*(B:0x280).
+DSP Report: register k_reg is absorbed into DSP kc_a0.
+DSP Report: register ci_reg is absorbed into DSP kc_a0.
+DSP Report: operator kc_a0 is absorbed into DSP kc_a0.
+DSP Report: operator kc_a1 is absorbed into DSP kc_a0.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:52 ; elapsed = 00:01:56 . Memory (MB): peak = 1780.609 ; gain = 851.969
+---------------------------------------------------------------------------------
+ Sort Area is  kc_a0_2 : 0 0 : 224 224 : Used 1 time 0
+ Sort Area is  in_a_0 : 0 0 : 165 165 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+ROM: Preliminary Mapping Report
++-------------------+------------------+---------------+----------------+
+|Module Name        | RTL Object       | Depth x Width | Implemented As |
++-------------------+------------------+---------------+----------------+
+|conv_layer_generic | bmem             | 32x12         | LUT            |
+|conv_layer_generic | bmem             | 32x11         | LUT            |
+|conv_layer_generic | bmem             | 32x10         | LUT            |
+|conv_layer_generic | lane[3].wl       | 64x8          | LUT            |
+|conv_layer_generic | lane[2].wl       | 64x8          | LUT            |
+|conv_layer_generic | lane[1].wl       | 64x8          | LUT            |
+|conv_layer_generic | lane[0].wl       | 64x8          | LUT            |
+|conv_layer_generic | lane[3].q_reg    | 128x8         | Block RAM      |
+|conv_layer_generic | lane[2].q_reg    | 128x8         | Block RAM      |
+|conv_layer_generic | lane[1].q_reg    | 128x8         | Block RAM      |
+|conv_layer_generic | lane[0].q_reg    | 128x8         | Block RAM      |
+|conv_layer_generic | p_0_out          | 32x12         | LUT            |
+|conv_layer_generic | lane[3].q_reg    | 4096x8        | Block RAM      |
+|conv_layer_generic | lane[2].q_reg    | 4096x8        | Block RAM      |
+|conv_layer_generic | lane[1].q_reg    | 4096x8        | Block RAM      |
+|conv_layer_generic | lane[0].q_reg    | 4096x8        | Block RAM      |
+|conv_layer_generic | p_0_out          | 32x11         | LUT            |
+|conv_layer_generic | lane[3].q_reg    | 4096x8        | Block RAM      |
+|conv_layer_generic | lane[2].q_reg    | 4096x8        | Block RAM      |
+|conv_layer_generic | lane[1].q_reg    | 4096x8        | Block RAM      |
+|conv_layer_generic | lane[0].q_reg    | 4096x8        | Block RAM      |
+|conv_layer_generic | p_0_out          | 32x10         | LUT            |
+|conv_layer_generic | lane[3].q_reg    | 32768x8       | Block RAM      |
+|conv_layer_generic | lane[2].q_reg    | 32768x8       | Block RAM      |
+|conv_layer_generic | lane[1].q_reg    | 32768x8       | Block RAM      |
+|conv_layer_generic | lane[0].q_reg    | 32768x8       | Block RAM      |
+|dense_layer        | p_0_out          | 64x8          | LUT            |
+|dense_layer        | p_0_out          | 64x8          | LUT            |
+|dense_layer        | p_0_out          | 64x8          | LUT            |
+|dense_layer        | p_0_out          | 64x8          | LUT            |
+|dense_layer        | u/lane[3].q_reg  | 256x8         | Block RAM      |
+|dense_layer        | u/lane[2].q_reg  | 256x8         | Block RAM      |
+|dense_layer        | u/lane[1].q_reg  | 256x8         | Block RAM      |
+|dense_layer        | u/lane[0].q_reg  | 256x8         | Block RAM      |
+|top_board          | rom_addr_reg_rep | 65536x8       | Block RAM      |
++-------------------+------------------+---------------+----------------+
+
+
+Block RAM: Preliminary Mapping Report (see note below)
++------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name | RTL Object | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 |
++------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|net         | bx_reg     | 180 x 8(READ_FIRST)    | W |   | 180 x 8(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |
+|net         | b1_reg     | 1 K x 8(READ_FIRST)    | W |   | 1 K x 8(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |
+|net         | b2_reg     | 1 K x 8(READ_FIRST)    | W |   | 1 K x 8(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |
+|net         | b3_reg     | 640 x 8(READ_FIRST)    | W |   | 640 x 8(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |
++------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once.
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++------------+------------+-----------+----------------------+-------------+
+|Module Name | RTL Object | Inference | Size (Depth x Width) | Primitives  |
++------------+------------+-----------+----------------------+-------------+
+|net         | brr_reg    | Implied   | 4 x 8                | RAM32M x 2  |
++------------+------------+-----------+----------------------+-------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++-------------------+----------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name        | DSP Mapping          | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG |
++-------------------+----------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|conv_layer_generic | C'+(D'+A2)*(B:0x280) | 10     | 10     | 10     | 10     | 10     | 1    | 0    | 1    | 1    | 0     | 0    | 0    |
+|conv_layer_generic | C'+A2*(B:0x280)      | 15     | 10     | 15     | -      | 15     | 1    | 0    | 1    | -    | -     | 0    | 0    |
++-------------------+----------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:02:07 ; elapsed = 00:02:11 . Memory (MB): peak = 1780.609 ; gain = 851.969
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:02:12 ; elapsed = 00:02:17 . Memory (MB): peak = 1820.605 ; gain = 891.965
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name | RTL Object | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 |
++------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|net         | bx_reg     | 180 x 8(READ_FIRST)    | W |   | 180 x 8(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |
+|net         | b1_reg     | 1 K x 8(READ_FIRST)    | W |   | 1 K x 8(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |
+|net         | b2_reg     | 1 K x 8(READ_FIRST)    | W |   | 1 K x 8(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |
+|net         | b3_reg     | 640 x 8(READ_FIRST)    | W |   | 640 x 8(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |
++------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+
+Distributed RAM: Final Mapping Report
++------------+------------+-----------+----------------------+-------------+
+|Module Name | RTL Object | Inference | Size (Depth x Width) | Primitives  |
++------------+------------+-----------+----------------------+-------------+
+|net         | brr_reg    | Implied   | 4 x 8                | RAM32M x 2  |
++------------+------------+-----------+----------------------+-------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance net/L1/lane[3].q_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L1/lane[3].q_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L1/lane[1].q_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L1/lane[1].q_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L2/lane[3].q_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L2/lane[3].q_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L2/lane[1].q_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L2/lane[1].q_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L3/lane[3].q_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L3/lane[3].q_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L3/lane[1].q_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L3/lane[1].q_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[3].q_reg_0_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[3].q_reg_0_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[3].q_reg_0_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[3].q_reg_0_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[3].q_reg_0_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[3].q_reg_0_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[3].q_reg_0_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[3].q_reg_0_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[3].q_reg_0_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[3].q_reg_0_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[3].q_reg_0_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[3].q_reg_0_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[3].q_reg_0_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[3].q_reg_0_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[3].q_reg_0_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[3].q_reg_0_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[1].q_reg_0_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[1].q_reg_0_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[1].q_reg_0_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[1].q_reg_0_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[1].q_reg_0_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[1].q_reg_0_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[1].q_reg_0_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[1].q_reg_0_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[1].q_reg_0_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[1].q_reg_0_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[1].q_reg_0_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[1].q_reg_0_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[1].q_reg_0_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[1].q_reg_0_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[1].q_reg_0_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L4/u/lane[1].q_reg_0_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L6/u/lane[3].q_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L6/u/lane[3].q_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L6/u/lane[1].q_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/L6/u/lane[1].q_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/bx_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/b1_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/b2_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance net/b3_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:02:19 ; elapsed = 00:02:24 . Memory (MB): peak = 1843.730 ; gain = 915.090
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[36] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[35] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[34] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[33] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[32] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[31] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[30] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[29] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[28] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[27] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[26] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[25] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[24] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[23] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[22] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[21] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[20] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[19] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[18] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[17] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[16] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[15] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[14] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[13] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[12] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[11] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[10] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[9] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[8] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[7] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[6] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[5] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[4] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[3] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[2] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[1] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[0] to constant 0
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:02:27 ; elapsed = 00:02:31 . Memory (MB): peak = 1855.328 ; gain = 926.688
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:02:27 ; elapsed = 00:02:31 . Memory (MB): peak = 1855.328 ; gain = 926.688
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:28 ; elapsed = 00:02:33 . Memory (MB): peak = 1855.328 ; gain = 926.688
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:02:28 ; elapsed = 00:02:33 . Memory (MB): peak = 1855.328 ; gain = 926.688
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:02:28 ; elapsed = 00:02:33 . Memory (MB): peak = 1855.328 ; gain = 926.688
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:02:28 ; elapsed = 00:02:33 . Memory (MB): peak = 1855.328 ; gain = 926.688
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name        | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG |
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|conv_layer_generic | C'+D'+A'*B  | 10     | 10     | 10     | 10     | 10     | 1    | 0    | 0    | 0    | 0     | 0    | 0    |
+|conv_layer_generic | C'+A'*B     | 15     | 10     | 15     | -      | 15     | 1    | 0    | 0    | -    | -     | 0    | 0    |
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes:
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage:
++------+------------+------+
+|      |Cell        |Count |
++------+------------+------+
+|1     |BUFG        |     1|
+|2     |CARRY4      |   924|
+|3     |DSP48E1     |     2|
+|5     |LUT1        |    45|
+|6     |LUT2        |  1905|
+|7     |LUT3        |  1495|
+|8     |LUT4        |   565|
+|9     |LUT5        |  1082|
+|10    |LUT6        |  2151|
+|11    |MMCME2_BASE |     1|
+|12    |MUXF7       |   202|
+|13    |MUXF8       |    93|
+|14    |RAM32M      |     1|
+|15    |RAM32X1D    |     2|
+|16    |RAMB18E1    |     8|
+|20    |RAMB36E1    |    36|
+|46    |FDPE        |     4|
+|47    |FDRE        |  4556|
+|48    |FDSE        |    15|
+|49    |IBUF        |     1|
+|50    |OBUF        |     8|
++------+------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:02:28 ; elapsed = 00:02:33 . Memory (MB): peak = 1855.328 ; gain = 926.688
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 286 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:02:05 ; elapsed = 00:02:27 . Memory (MB): peak = 1855.328 ; gain = 829.109
+Synthesis Optimization Complete : Time (s): cpu = 00:02:29 ; elapsed = 00:02:33 . Memory (MB): peak = 1855.328 ; gain = 926.688
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.156 . Memory (MB): peak = 1863.359 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 1269 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Chipscope 16-324] Core: vio UUID: 1be27d51-1a4c-50dc-974f-3e22d2c609b9
+Parsing XDC File [e:/vivado_pack/build/proj/ecg_board.gen/sources_1/ip/vio_0/vio_0.xdc] for cell 'vio'
+Finished Parsing XDC File [e:/vivado_pack/build/proj/ecg_board.gen/sources_1/ip/vio_0/vio_0.xdc] for cell 'vio'
+Parsing XDC File [E:/vivado_pack/constraints/zedboard_top.xdc]
+Finished Parsing XDC File [E:/vivado_pack/constraints/zedboard_top.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1871.137 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 4 instances were transformed.
+  MMCME2_BASE => MMCME2_ADV: 1 instance
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 1 instance
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 2 instances
+
+The system cannot find the path specified.
+Synth Design complete | Checksum: c01da5d7
+INFO: [Common 17-83] Releasing license: Synthesis
+137 Infos, 186 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:02:39 ; elapsed = 00:02:48 . Memory (MB): peak = 1871.137 ; gain = 1367.156
+# write_checkpoint -force [file join $build post_synth.dcp]
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1871.137 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1871.137 ; gain = 0.000
+Writing XDEF routing.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.085 . Memory (MB): peak = 1871.137 ; gain = 0.000
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.096 . Memory (MB): peak = 1871.137 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1871.137 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.023 . Memory (MB): peak = 1871.137 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.148 . Memory (MB): peak = 1871.137 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'E:/vivado_pack/build/post_synth.dcp' has been generated.
+# report_utilization    -file [file join $rpt synth_utilization.rpt]
+# report_utilization    -hierarchical -file [file join $rpt synth_utilization_hier.rpt]
+# report_timing_summary -max_paths 10 -file [file join $rpt synth_timing_summary.rpt]
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-2] Deriving generated clocks
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+report_timing_summary: Time (s): cpu = 00:00:08 ; elapsed = 00:00:06 . Memory (MB): peak = 1871.137 ; gain = 0.000
+# set n_dsp  [llength [get_cells -hier -filter {REF_NAME =~ DSP48*}]]
+# set n_bram [llength [get_cells -hier -filter {REF_NAME =~ RAMB*}]]
+# set n_lut  [llength [get_cells -hier -filter {PRIMITIVE_GROUP == LUT}]]
+# set n_ff   [llength [get_cells -hier -filter {PRIMITIVE_GROUP == FLOP_LATCH}]]
+# set fo [open [file join $rpt synth_summary.txt] w]
+# puts $fo "post-synthesis cell counts (the .rpt files are authoritative):"
+# puts $fo "  CLOCK_PERIOD=$CLOCK_PERIOD ns  PAR=$PAR"
+# puts $fo "  DSP48 cells: $n_dsp   RAMB cells: $n_bram   LUT cells: $n_lut   FF/latch cells: $n_ff"
+# close $fo
+# puts "INFO: post-synthesis DSP48=$n_dsp RAMB=$n_bram LUT=$n_lut FF=$n_ff"
+INFO: post-synthesis DSP48=2 RAMB=44 LUT=7243 FF=4575
+# set logf ""
+# foreach cand [list [file join $pack logs vivado_step1_synth.log] [file join [pwd] vivado.log]] {
+#     if {[file exists $cand]} { set logf $cand; break }
+# }
+# if {$logf eq ""} {
+#     error "LOG CHECK FAILED: cannot find the synthesis log to check (run through run_all.bat / run_all.sh)"
+# }
+# if {[catch {set fi [open $logf r]; set logtxt [read $fi]; close $fi} err]} {
+#     # the log is open in Vivado itself; if Windows refuses to share it, run_all repeats this
+#     # check after Vivado exits (and fails there)
+#     puts "WARNING: could not read $logf now ($err); run_all checks it after this step"
+#     set logtxt ""
+# }
+# set bad_msgs {}
+# foreach pat {{Synth 8-311} {does not have driver}} {
+#     set n [llength [regexp -all -inline -- [string map {- \\-} $pat] $logtxt]]
+#     if {$n > 0} { lappend bad_msgs "'$pat' x$n" }
+# }
+# if {[llength $bad_msgs] > 0} {
+#     error "LOG CHECK FAILED: [join $bad_msgs {, }] in $logf. Part of the design is undriven; do not continue."
+# }
+LOG CHECK FAILED: 'Synth 8-311' x1, 'does not have driver' x1 in E:/vivado_pack/logs/vivado_step1_synth.log. Part of the design is undriven; do not continue.
+    while executing
+"error "LOG CHECK FAILED: [join $bad_msgs {, }] in $logf. Part of the design is undriven; do not continue.""
+    invoked from within
+"if {[llength $bad_msgs] > 0} {
+    error "LOG CHECK FAILED: [join $bad_msgs {, }] in $logf. Part of the design is undriven; do not continue."
+}"
+    (file "scripts\step1_synth.tcl" line 158)
+INFO: [Common 17-206] Exiting Vivado at Sun Dec  6 01:38:08 2026...
+
+===== FAILED at step1_synth - see logs\vivado_step1_synth.log =====
+
+E:\vivado_pack>

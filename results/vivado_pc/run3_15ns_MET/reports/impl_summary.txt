@@ -1,0 +1,4 @@
+post-route summary (Vivado; the .rpt files are authoritative)
+  WNS (setup) = 0.018 ns    WHS (hold) = 0.048 ns    -> timing MET
+  DSP48 cells: 2   RAMB36: 36   RAMB18: 8   LUT cells: 7779   FF cells: 5316
+  power: see impl_power.rpt (Vivado ESTIMATE, not a measurement)

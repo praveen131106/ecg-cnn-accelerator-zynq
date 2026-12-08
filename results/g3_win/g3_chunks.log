@@ -1,0 +1,22 @@
+# G3 full run, tb_network PAR=4, 2000 rows in chunks of 100, one simulation at a time, started 2026-12-06 01:22:37 (Windows, Icarus)
+chunk ROW0=0 rows 0-99: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 483s [2026-12-06 01:30:40] -> PASS
+chunk ROW0=100 rows 100-199: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 526s [2026-12-06 01:39:26] -> PASS
+chunk ROW0=200 rows 200-299: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 556s [2026-12-06 01:48:42] -> PASS
+chunk ROW0=300 rows 300-399: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 505s [2026-12-06 01:57:07] -> PASS
+chunk ROW0=400 rows 400-499: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 486s [2026-12-06 02:05:14] -> PASS
+chunk ROW0=500 rows 500-599: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 506s [2026-12-06 02:13:40] -> PASS
+chunk ROW0=600 rows 600-699: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 483s [2026-12-06 02:21:43] -> PASS
+chunk ROW0=700 rows 700-799: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 507s [2026-12-06 02:30:10] -> PASS
+chunk ROW0=800 rows 800-899: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 495s [2026-12-06 02:38:25] -> PASS
+chunk ROW0=900 rows 900-999: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 1925s [2026-12-06 03:10:30] -> PASS
+chunk ROW0=1000 rows 1000-1099: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 2879s [2026-12-06 03:58:29] -> PASS
+chunk ROW0=1100 rows 1100-1199: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 527s [2026-12-06 04:07:16] -> PASS
+chunk ROW0=1200 rows 1200-1299: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 495s [2026-12-06 04:15:31] -> PASS
+chunk ROW0=1300 rows 1300-1399: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 456s [2026-12-06 04:23:07] -> PASS
+chunk ROW0=1400 rows 1400-1499: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 458s [2026-12-06 04:30:44] -> PASS
+chunk ROW0=1500 rows 1500-1599: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 459s [2026-12-06 04:38:23] -> PASS
+chunk ROW0=1600 rows 1600-1699: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 466s [2026-12-06 04:46:09] -> PASS
+chunk ROW0=1700 rows 1700-1799: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 458s [2026-12-06 04:53:47] -> PASS
+chunk ROW0=1800 rows 1800-1899: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 459s [2026-12-06 05:01:27] -> PASS
+chunk ROW0=1900 rows 1900-1999: beats 100, logits 500, logit_mis 0, class_mis 0, not_identical 0, cyc_min 101828, cyc_max 101828, wall 459s [2026-12-06 05:09:06] -> PASS
+TOTAL G3: chunks PASS 20/20, beats 2000/2000, logits 10000, logit mismatches 0, class mismatches 0, beats not identical 0, cycles/beat min 101828 max 101828 [2026-12-06 05:09:06] -> PASS

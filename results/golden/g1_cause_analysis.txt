@@ -1,0 +1,56 @@
+command: .venv/bin/python scripts/diag/g1_cause_analysis.py
+
+=== Sanity check: numpy float copy vs TensorFlow quantize_int8 model (DS2) ===
+prediction agreement: 100.000%  (0 beats differ)
+
+=== Part A: float simulation of the activation treatment, full DS1 (51010 beats) ===
+   variant  acc DS1 %  agree vs float-act %  agree vs integer golden %
+    golden      98.01                 99.40                     100.00
+      none      97.93                100.00                      99.40
+     floor      98.02                 99.38                      99.86
+     round      97.87                 99.70                      99.25
+ bias_only      98.10                 99.36                      99.76
+
+=== Part B: DS2 beats where golden != quantize_int8: 1181 of 49698 (2.38%) ===
+
+By true class:  class  beats  differ  differ%-of-class  share-of-all-differing
+                    N  44246     971              2.19                   82.22
+                    S   1837     148              8.06                   12.53
+                    V   3220      36              1.12                    3.05
+                    F    388      26              6.70                    2.20
+                    Q      7       0              0.00                    0.00
+
+Transitions (rows = quantize_int8 prediction, cols = golden prediction), differing beats only:
+              N      S      V      F      Q
+      N       0    201     11     59      0
+      S      11      0      5      0      0
+      V     117    100      0     41      0
+      F     536     36     47      0      0
+      Q      17      0      0      0      0
+
+Of the differing beats: quantize_int8 right 232, golden right 776, both wrong 173
+
+How borderline (float quantize_int8 logit margin top1 - top2):
+  median margin, all beats       : 4.922
+  median margin, differing beats : 0.308
+  margin < 0.1 :  17.9% of differing beats vs   0.9% of all beats
+  margin < 0.25:  41.7% of differing beats vs   2.3% of all beats
+  margin < 0.5 :  71.1% of differing beats vs   4.5% of all beats
+  margin < 1.0 :  94.8% of differing beats vs   8.7% of all beats
+  share of differing beats inside the k% most borderline beats:
+    lowest-margin    1% of beats contain  19.4% of differing beats
+    lowest-margin  2.4% of beats contain  44.1% of differing beats
+    lowest-margin    5% of beats contain  77.0% of differing beats
+    lowest-margin   10% of beats contain  96.9% of differing beats
+  AUC (small margin -> flip): 0.977   (0.5 = no relation, 1.0 = perfect)
+
+By record (records with the most differing beats):
+  record  beats  differ  differ%   share-of-all-differing
+     214   2261     431    19.06        36.49
+     233   3077     189     6.14        16.00
+     232   1780     126     7.08        10.67
+     202   2136      94     4.40         7.96
+     117   1534      74     4.82         6.27
+     219   2154      54     2.51         4.57
+     210   2648      46     1.74         3.90
+     221   2427      34     1.40         2.88
