@@ -66,7 +66,7 @@ endpoints), bitstream written. Utilization: Slice LUTs 6,575 (12.36%), FF 5,316 
 (0.91%), Block RAM tiles 40 (28.57%). ("LUT cells: 7779" in impl_summary.txt counts LUT primitive
 cells, not utilization.) Power 0.338 W in `reports/impl_power.rpt` is a **Vivado estimate**
 (vectorless, confidence Medium), not a measurement.
-Warning: step2 does not stop when WNS < 0, so a failed-timing run still writes a bitstream.
+Step 2 stops with an error when WNS or WHS is below 0 (set ALLOW_TIMING_FAIL=1 to continue on purpose).
 Always check `reports/impl_summary.txt` says "timing MET" before using a .bit file.
 Harmless console lines: `ECHO is off.` (printed by Vivado's own launcher batch file) and
 `The system cannot find the path specified.` (printed by a Windows command Vivado runs

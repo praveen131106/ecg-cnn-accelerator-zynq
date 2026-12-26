@@ -82,6 +82,20 @@ last_cycles = 101,828 and total_cycles = 20,365,600 (= 200 x 101,828), so the **
 confirmed on hardware; the wall-clock time was not measured.
 100 MHz (which would give 1.02 ms) failed timing, so it is not claimed.
 
+### PAR sweep (G6, simulation only)
+
+| PAR | Cycles per beat | Speed-up over PAR = 1 | Logit mismatches (2,000 beats) |
+|---:|---:|---:|---:|
+| 1 | 396,758 | 1.00x | 0 / 10,000 |
+| 2 | 200,137 | 1.98x | 0 / 10,000 |
+| 4 | 101,828 | 3.90x | 0 / 10,000 |
+| 8 | 52,647 | 7.54x | 0 / 10,000 |
+| 16 | 28,090 | 14.12x | 0 / 10,000 |
+
+Source: results/g6/ (scripts/run_g6_par_sweep.sh, Verilator 5.020). Verilator and Icarus gave byte-identical
+output files for PAR = 4 on rows 0-19. Only PAR = 4 was built in Vivado, so time per beat, LUT, DSP and BRAM
+are UNKNOWN for the other settings.
+
 ## 4. FPGA resources, timing, power
 **Synthesis (Vivado v2023.2, fixed RTL): PASSED**, 0 errors, 0 critical
 warnings. Post-synthesis cells: DSP48 2, RAMB 44 (8 RAMB18E1 + 36 RAMB36E1), LUT 7,243, FF 4,575
@@ -166,10 +180,10 @@ setting TEMP/TMP); one target shutdown (Labtoolstcl 44-513), and the device was 
 Vivado estimate), DS2 accuracy on hardware (only 200 stored beats ran).
 
 ## 6. Known limitations
-- Vivado step 2 (`vivado_pack/scripts/step2_impl.tcl`) warns but does **not stop** on negative slack, so a
-  failed-timing run still writes a bitstream (the 100 MHz one exists on the Vivado PC; never use or release it).
+- Vivado step 2 now stops on negative slack. The v1.0 script did not, so a 100 MHz bitstream that failed timing
+  exists on the Vivado PC; never use or release it. The new stop was tested with stubbed commands, not in Vivado.
 - Post-synthesis / post-route functional simulation: NOT RUN.
-- G6 PAR sweep (PAR = 1, 2, 8, 16): NOT RUN; only PAR = 4 was built and measured in cycles.
+- G6 PAR sweep: PASS in simulation on 2,000 beats; Vivado results exist only for PAR = 4.
 - "Independent for-loop model, 0 mismatches" (part of G1): no log in this repository, UNKNOWN.
 - Latency 1.527 ms/beat is computed (cycles x clock period), not timed; power 0.338 W is a vectorless Vivado estimate.
 - DS2 accuracy was not measured on hardware. The board ran a 200-beat class-balanced demo; 90.18% is the

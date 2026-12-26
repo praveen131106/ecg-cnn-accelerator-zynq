@@ -17,6 +17,7 @@ at 66.67 MHz, and demonstrated on a ZedBoard.
 | Block RAM tiles | 40 (28.57%) | `impl_utilization.rpt` |
 | DSP48E1 | 2 (address multipliers; the MACs are in LUT/CARRY4 fabric) | `impl_utilization.rpt` |
 | Cycles per beat (PAR = 4) | 101,828 | simulation, and read back on the board |
+| Cycles per beat, PAR = 1 to 16 | 396,758 down to 28,090 (simulation only; just PAR = 4 was built) | `results/g6/summary.csv` |
 | Power | 0.338 W, **Vivado estimate** (vectorless) | `impl_power.rpt` |
 
 The integer model's 90.18% is **not a model improvement**. It comes from floor rounding on borderline
@@ -48,6 +49,20 @@ PPV (for example SVEB 59.44 / 45.96, VEB 92.98 / 69.39 for the integer model) ar
 | `evidence/` | PNG renderings of the simulation logs |
 | `tools/` | log-to-PNG renderer, lint stubs, Tcl dry-run and log-check tests |
 | `docs/` | [RESULTS](docs/RESULTS.md), [HARDWARE_SPEC](docs/HARDWARE_SPEC.md), [BUILD_LOG](docs/BUILD_LOG.md), [BOARD_TEST_CHECKLIST](docs/BOARD_TEST_CHECKLIST.md), [NEXT_STEPS](docs/NEXT_STEPS.md) |
+
+## Parallelism sweep
+
+Same RTL, five widths, every output checked against the golden model in simulation:
+
+| PAR | Cycles per beat | Speed-up over PAR = 1 | Logit mismatches (2,000 beats) |
+|---:|---:|---:|---:|
+| 1 | 396,758 | 1.00x | 0 / 10,000 |
+| 2 | 200,137 | 1.98x | 0 / 10,000 |
+| 4 | 101,828 | 3.90x | 0 / 10,000 |
+| 8 | 52,647 | 7.54x | 0 / 10,000 |
+| 16 | 28,090 | 14.12x | 0 / 10,000 |
+
+These are cycle counts. Clock speed, area and power are known only for PAR = 4.
 
 ## Flow
 
@@ -102,6 +117,10 @@ python scripts/verify_layer1_golden.py      # original layer-1 RTL vs Python on 
 python scripts/verify_project.py            # needs TensorFlow: files, known-bug pattern, accuracy, sims
 ```
 
+```bash
+bash scripts/run_g6_par_sweep.sh            # PAR = 1 2 4 8 16 on 2,000 beats, about 15 min (needs Verilator)
+```
+
 **5. Vivado build.** Copy `vivado_pack/` to the machine with Vivado 2023.2 and run `run_all.bat` (or `run_all.sh`).
 Details: [vivado_pack/README_RUN_ON_VIVADO_PC.md](vivado_pack/README_RUN_ON_VIVADO_PC.md). The default `CLOCK_PERIOD` is 15.0 ns.
 
@@ -125,8 +144,8 @@ Release assets (v1.0): `ds1.npz`, `ds2.npz`, `rr_norm.npz`, `int8_quantized.npz`
 
 ## Known limitations
 
-- Vivado step 2 warns but does not stop on negative slack. The 100 MHz bitstream failed timing and is not distributed.
-- Post-route functional simulation and the PAR sweep (PAR = 1, 2, 8, 16) were not run; only PAR = 4 was built.
+- The 100 MHz bitstream failed timing and is not distributed. Vivado step 2 now stops on negative slack.
+- Post-route functional simulation was not run. The PAR sweep was simulated, but only PAR = 4 was built in Vivado.
 - The log of the "independent for-loop model, 0 mismatches" check is missing, so that check is UNKNOWN.
 - The timing margin at 66.67 MHz is 18 ps. The worst path is the argmax-to-histogram logic in `top_board`.
 - Beats come from an on-chip ROM and results are read over JTAG. There is no processing system or AXI streaming path yet.

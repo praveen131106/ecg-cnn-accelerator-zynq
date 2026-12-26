@@ -14,7 +14,7 @@ Results from the earlier Linux development machine are kept in `results/linux_lo
 | G3 whole network, 2,000 beats | PASS on the final RTL (0 / 10,000 logit mismatches); also PASS on the previous RTL | 2026-12-06 | results/g3_win/g3_chunks.log (previous: results/g3_win_prev_rtl/) |
 | G4 Vivado | synthesis + implementation + bitstream: timing MET at 66.67 MHz, FAILED at 100 MHz; the first synthesis (previous RTL) failed the sanity check and the RTL was fixed | 2026-12-06 | results/vivado_pc/ |
 | G5 board | simulation PASS; ZedBoard 200-beat demo VERIFIED, 200/200 == golden | 2026-12-08 | results/win/tb_top_board.log, results/board/README.md |
-| G6 PAR sweep | NOT RUN | - | - |
+| G6 PAR sweep | PASS in simulation (2,000 beats per setting); Vivado only for PAR = 4 | 2026-12-26 | results/g6/summary.csv |
 | G7 wrap-up | v1.0 documentation | 2026-12-08 | README.md, docs/RESULTS.md |
 
 ---
@@ -229,3 +229,13 @@ Checks re-run for v1.0 (Windows):
 - `python scripts/run_sims_win.py`: 14/14 PASS, including `top_board: 200 beats, match_golden 200/200,
   correct_label 125 (golden 125), checks failed 0 -> PASS`.
 - `python scripts/verify_project.py`: NOT RUN (needs TensorFlow, not installed on the build machine).
+
+## 2026-12-26 - G6 - PAR sweep in simulation
+
+`bash scripts/run_g6_par_sweep.sh 2000` (Verilator 5.020, Linux): PAR = 1, 2, 4, 8, 16, 2,000 beats each.
+```
+G6 PASS: all settings give the same class and logits on 2000 beats
+```
+Cycles per beat: 396,758 / 200,137 / 101,828 / 52,647 / 28,090. No Vivado build was done for the new settings.
+`vivado_pack/scripts/step2_impl.tcl` now exits with an error on negative slack (tested with stubbed Vivado
+commands only). Set ALLOW_TIMING_FAIL=1 to continue on purpose.

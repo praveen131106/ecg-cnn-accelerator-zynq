@@ -38,7 +38,9 @@ puts $fo "  power: see impl_power.rpt (Vivado ESTIMATE, not a measurement)"
 close $fo
 puts "INFO: WNS=$wns WHS=$whs DSP=$n_dsp RAMB36=$n_b36 RAMB18=$n_b18 LUT=$n_lut FF=$n_ff"
 if {$wns < 0 || $whs < 0} {
-    puts "WARNING: TIMING NOT MET (WNS=$wns). Set CLOCK_PERIOD to 15.0 or 20.0 in step1_synth.tcl and rerun all steps."
-    puts "         step3 will still write a bitstream, but do not trust it on the board."
+    puts "ERROR: TIMING NOT MET (WNS=$wns WHS=$whs). Set CLOCK_PERIOD to 15.0 or 20.0 in step1_synth.tcl and rerun all steps."
+    puts "       The reports are written. Stopping here, so run_all does not make a bitstream."
+    puts "       For timing experiments only: set the environment variable ALLOW_TIMING_FAIL=1 to continue."
+    if {![info exists ::env(ALLOW_TIMING_FAIL)] || $::env(ALLOW_TIMING_FAIL) ne "1"} { exit 1 }
 }
 puts "STEP 2 DONE: implementation OK. Next: step3_bit.tcl"
