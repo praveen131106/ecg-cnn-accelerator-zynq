@@ -7,7 +7,7 @@ What is verified now:
 - **Board.** The 200-beat demo ran on the ZedBoard on 2026-12-08: 200/200 hardware classes equal the golden
   model, read over JTAG/VIO (results/board/README.md).
 
-Not done: PAR sweep, post-route simulation, DS2 on hardware, timed latency, measured power.
+Not done: Vivado builds for PAR other than 4, post-route simulation, DS2 on hardware, timed latency, measured power.
 
 ## A. Done (kept for reference)
 - Vivado build on the Vivado PC: `vivado_pack/run_all.bat`, CLOCK_PERIOD 15.0 (details in `vivado_pack/README_RUN_ON_VIVADO_PC.md`).
@@ -15,9 +15,9 @@ Not done: PAR sweep, post-route simulation, DS2 on hardware, timed latency, meas
 - "SANITY CHECK FAILED: DSP48=0 RAMB=16" on the first Vivado run: fixed with per-lane `$readmemh` weight ROMs (see [BUILD_LOG.md](BUILD_LOG.md), 2026-12-06).
 
 ## B. Next steps (v1.1 and later)
-1. **G6 PAR sweep.** Run g3lite (or `scripts/run_g3_win.py`) with PAR = 1, 2, 8, 16, and tabulate the cycles
-   per beat. Rebuild in Vivado for resources and timing.
-2. **Make step 2 stop when WNS < 0.** Today it only warns, so a failed-timing run still writes a .bit.
+1. **G6 PAR sweep in Vivado.** The simulation part is done (results/g6/). Build PAR = 1, 2, 8 and 16 and tabulate
+   LUT, BRAM, WNS and power against the cycle counts.
+2. **Run the new step 2 timing stop once in Vivado** with CLOCK_PERIOD 10.0. It should end with an error.
 3. **Post-route timing simulation** of top_board with the SDF, at least for a few beats.
 4. **Timing closure for 100 MHz.** The worst path is argmax -> demo histogram in top_board (24 logic levels).
    Add a register stage between the class output and the histogram counters.

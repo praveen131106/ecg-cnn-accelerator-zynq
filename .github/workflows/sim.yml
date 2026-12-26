@@ -1,0 +1,21 @@
+name: RTL simulation
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  sims:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y iverilog verilator tcl
+      - run: pip install --user --break-system-packages pillow
+      - name: Layer and network tests (Icarus)
+        run: >
+          python3 scripts/run_sims_win.py tb_mac_pe tb_mac_array_2x2 tb_conv1g tb_conv2 tb_conv3
+          tb_dense tb_dense_rr tb_concat tb_dense2_argmax g3lite_network_20 lint_initial_blocks
+      - name: PAR sweep, 50 beats per setting (Verilator)
+        run: bash scripts/run_g6_par_sweep.sh 50 build/g6_ci
+      - name: Vivado step 2 script dry run
+        run: tclsh tools/tcl_dryrun.tcl vivado_pack/scripts/step2_impl.tcl

@@ -1,0 +1,4 @@
+command: verilator (PAR=4 NB=2000) tb/tb_network.v
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+network PAR=4 rows 0-1999: 2000 beats, 10000 logits checked, logit mismatches 0, class mismatches 0, beats not identical 0, cycles/beat min 101828 max 101828 -> PASS
+- tb/tb_network.v:67: Verilog $finish
