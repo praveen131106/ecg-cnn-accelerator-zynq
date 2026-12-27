@@ -144,6 +144,7 @@ Release assets (v1.0): `ds1.npz`, `ds2.npz`, `rr_norm.npz`, `int8_quantized.npz`
 
 ## Known limitations
 
+- Training and epoch selection used DS1 only. DS2 results were seen between model versions (v1-v4) and influenced the design, so the DS2 accuracy (90.18%, integer model) is an optimistic estimate, not a blind test.
 - The 100 MHz bitstream failed timing and is not distributed. Vivado step 2 now stops on negative slack.
 - Post-route functional simulation was not run. The PAR sweep was simulated, but only PAR = 4 was built in Vivado.
 - The log of the "independent for-loop model, 0 mismatches" check is missing, so that check is UNKNOWN.
